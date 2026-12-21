@@ -1,36 +1,58 @@
-:root{--rosa:#d934f7;--lima:#bcf429;--roxo:#7e078f;--noite:#09030E;--branco:#FFFFFF;--fundo:var(--branco);--texto:var(--noite);color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--fundo:var(--noite);--texto:var(--branco);color-scheme:dark}}
+:root{--rosa:#d934f7;--lima:#bcf429;--roxo:#7e078f;--noite:#09030E;--branco:#FFFFFF;--suave:#f7effa}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fundo);color:var(--texto);font:1.05rem/1.6 Figtree,sans-serif}
-h1,h2,h3,summary{font-family:Fraunces,serif;line-height:1.15}
-h1{font-size:clamp(2.4rem,7vw,5rem);max-width:14ch;margin:0}
-h2{font-size:clamp(1.7rem,4vw,2.6rem)}
+body{margin:0;background:var(--branco);color:var(--noite);font:1rem/1.6 Figtree,sans-serif}
+h1,h2,h3,h4,summary{font-family:Fraunces,serif;line-height:1.2;margin:0 0 .6rem}
+h1{font-size:clamp(2.2rem,6vw,4rem);max-width:16ch}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
 a{color:inherit}
-.area{max-width:1080px;margin:auto;padding:0 1.25rem}
-section{padding:3rem 0}
-#topo,#rodape,.abre{background:var(--noite);color:var(--branco)}
-#rodape{padding:2rem 0}
+.area{max-width:1120px;margin:auto;padding:0 1.25rem}
+section{padding:3.5rem 0}
+.abre,.suave{background:var(--suave)}
+#topo{position:sticky;top:0;z-index:5;background:var(--branco);border-bottom:1px solid #e8dcec}
 .barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:.8rem}
 .logo{font:600 1.3rem Fraunces,serif;text-decoration:none}
 .logo img{height:44px;display:block}
-nav{display:flex;flex-wrap:wrap;gap:1.4rem}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem}
 nav a{text-decoration:none}
-nav a:hover,nav a[aria-current]{color:var(--lima)}
+nav>a:hover,nav [aria-current],.drop>a:hover{text-decoration:underline 2px var(--rosa);text-underline-offset:6px}
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:var(--suave);padding:1.5rem 0}
+.drop:hover .mega,.drop:focus-within .mega{display:block}
+.mega .area,.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+.mega a,#rodape .cols a{display:block;padding:.2rem 0;text-decoration:none}
 button{display:none}
-.abre{padding:5rem 0;border-bottom:12px solid var(--rosa)}
-.roxo{background:var(--roxo);color:var(--branco)}
-.cta{background:var(--lima);color:var(--noite);text-align:center}
-ol{columns:2 280px;font:600 1.3rem/2 Fraunces,serif}
-li::marker{color:var(--lima)}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem}
-.caixa{border-top:6px solid var(--rosa);padding-top:.5rem}
-.capa{width:100%;aspect-ratio:2/3;object-fit:cover}
-.retrato{width:160px;height:160px;border-radius:50%;object-fit:cover}
-.botao{display:inline-block;background:var(--roxo);color:var(--branco);padding:.7rem 1.4rem;border-radius:4px;text-decoration:none;font-weight:600}
-details{border-bottom:1px solid var(--roxo);padding:1rem 0}
+.botao{display:inline-flex;align-items:center;gap:.8rem;background:var(--lima);color:var(--noite);padding:.4rem .4rem .4rem 1.3rem;border-radius:99px;font-weight:600;text-decoration:none}
+.botao i{font-style:normal;background:var(--noite);color:var(--branco);width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem}
+.card{background:var(--branco);border:1px solid #e8dcec;border-radius:10px;padding:1rem;box-shadow:0 6px 18px #7e078f12}
+.arte{display:block;width:100%;aspect-ratio:200/90;object-fit:cover;background:var(--suave);border-radius:6px;margin-bottom:.8rem}
+.card small{display:block;color:var(--roxo);margin-bottom:.6rem}
+.mais{display:block;color:var(--roxo);font-weight:600;margin-top:.6rem}
+.capa{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--suave)}
+.passos{display:grid;grid-template-columns:1fr 1.7fr;gap:2rem;align-items:start}
+.passos>div{position:sticky;top:90px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+li.card{display:grid;grid-template-columns:2.5rem 1fr 110px;gap:1rem;align-items:center}
+li.card b{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--lima);display:grid;place-items:center}
+li.card h3,li.card .arte{margin:0}
+.autores a{position:relative;background:var(--suave);border-radius:8px;overflow:hidden;aspect-ratio:1;text-decoration:none}
+.retrato{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.autores span{position:absolute;right:0;bottom:0;background:#ffffffd9;padding:.4rem 1rem;font:600 1.1rem Fraunces,serif;color:var(--roxo)}
+.plano{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;border:1px solid var(--rosa);border-radius:18px;padding:2rem}
+.plano ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.plano li{border:1px solid #e8dcec;border-radius:8px;padding:.8rem;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips a{border:1px solid #e8dcec;border-radius:99px;padding:.3rem 1rem;text-decoration:none}
+.chips [aria-current]{background:var(--noite);color:var(--branco)}
+.detalhe{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;align-items:start}
+details{margin-bottom:.8rem}
 summary{cursor:pointer;font-size:1.3rem}
-summary span{font:400 .9rem Figtree,sans-serif;margin-left:1rem;opacity:.75}
-@media(max-width:700px){
-#topo button{display:block;background:var(--lima);color:var(--noite);border:0;padding:.5rem 1rem;border-radius:4px}
-#topo nav{display:none;width:100%;flex-direction:column}
-#topo.aberto nav{display:flex}}
+#rodape{background:var(--noite);color:var(--branco);padding:3rem 0 1rem}
+#rodape .cols{margin-bottom:2rem}
+#rodape h4{color:var(--lima)}
+@media(max-width:860px){
+#topo button{display:block;background:var(--lima);border:0;border-radius:99px;padding:.5rem 1.2rem}
+#topo nav{display:none;width:100%;flex-direction:column;align-items:flex-start}
+#topo.aberto nav{display:flex}
+.drop:hover .mega,.drop:focus-within .mega{display:none}
+.passos{grid-template-columns:1fr}.passos>div{position:static}
+li.card{grid-template-columns:2.5rem 1fr}li.card .arte{display:none}}
