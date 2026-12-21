@@ -1,0 +1,36 @@
+:root{--rosa:#d934f7;--lima:#bcf429;--roxo:#7e078f;--noite:#09030E;--branco:#FFFFFF;--fundo:var(--branco);--texto:var(--noite);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--fundo:var(--noite);--texto:var(--branco);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1.05rem/1.6 Figtree,sans-serif}
+h1,h2,h3,summary{font-family:Fraunces,serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,7vw,5rem);max-width:14ch;margin:0}
+h2{font-size:clamp(1.7rem,4vw,2.6rem)}
+a{color:inherit}
+.area{max-width:1080px;margin:auto;padding:0 1.25rem}
+section{padding:3rem 0}
+#topo,#rodape,.abre{background:var(--noite);color:var(--branco)}
+#rodape{padding:2rem 0}
+.barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:.8rem}
+.logo{font:600 1.3rem Fraunces,serif;text-decoration:none}
+.logo img{height:44px;display:block}
+nav{display:flex;flex-wrap:wrap;gap:1.4rem}
+nav a{text-decoration:none}
+nav a:hover,nav a[aria-current]{color:var(--lima)}
+button{display:none}
+.abre{padding:5rem 0;border-bottom:12px solid var(--rosa)}
+.roxo{background:var(--roxo);color:var(--branco)}
+.cta{background:var(--lima);color:var(--noite);text-align:center}
+ol{columns:2 280px;font:600 1.3rem/2 Fraunces,serif}
+li::marker{color:var(--lima)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem}
+.caixa{border-top:6px solid var(--rosa);padding-top:.5rem}
+.capa{width:100%;aspect-ratio:2/3;object-fit:cover}
+.retrato{width:160px;height:160px;border-radius:50%;object-fit:cover}
+.botao{display:inline-block;background:var(--roxo);color:var(--branco);padding:.7rem 1.4rem;border-radius:4px;text-decoration:none;font-weight:600}
+details{border-bottom:1px solid var(--roxo);padding:1rem 0}
+summary{cursor:pointer;font-size:1.3rem}
+summary span{font:400 .9rem Figtree,sans-serif;margin-left:1rem;opacity:.75}
+@media(max-width:700px){
+#topo button{display:block;background:var(--lima);color:var(--noite);border:0;padding:.5rem 1rem;border-radius:4px}
+#topo nav{display:none;width:100%;flex-direction:column}
+#topo.aberto nav{display:flex}}
