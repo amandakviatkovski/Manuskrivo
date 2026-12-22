@@ -1,18 +1,55 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Início</title>
-<link rel="icon" href="img/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<title>Publique o seu livro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:opsz,wght@6..72,400&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-pagina="home">
-<header id="topo"></header>
-<main id="conteudo"></main>
-<footer id="rodape"></footer>
-<script src="js/dados.js"></script>
-<script src="js/site.js"></script>
+<body>
+<div id="nav" style="display:contents"></div>
+<main>
+<section><div class="wrap hero">
+<div><h1>A sua história merece ser lida!</h1>
+<p>Cuidamos do seu livro do manuscrito à publicação.</p>
+<a class="btn" href="#" onclick="this.href=zap()">Publique agora</a></div>
+<div class="pilha" aria-hidden="true"><i></i><i></i><i></i></div>
+</div></section>
+<section class=""><div class="wrap">
+<h2>O que podemos fazer pelo seu livro</h2>
+<div id="servicos"></div>
+</div></section>
+<section class=""><div class="wrap">
+<h2>Como trabalhamos</h2>
+<ol id="passos"></ol><br><p>Vai traduzir? A obra traduzida pode seguir o mesmo caminho. Em livros de poesia, a etapa de conteúdo é 50% mais rápida e mais barata.</p>
+</div></section>
+<section class=""><div class="wrap">
+<h2>Livros que ajudamos a publicar</h2>
+<div class="grade" id="livros" data-max="3"></div>
+</div></section>
+<section class=""><div class="wrap">
+<h2>Nossos autores</h2>
+<div class="grade" id="autores" data-max="4"></div><a href="autores.html">Ver todos os autores</a>
+</div></section>
+<section class="roxo"><div class="wrap">
+<h2>Gosta de fazer por conta própria?</h2>
+<p>Acesse os manuais feitos pela nossa equipe.</p><br><div class="grade" id="kits" data-max="2"></div><a href="kits.html">Ver todos os kits</a>
+</div></section>
+<section id="quem-somos"><div class="wrap sobre">
+<div><h2>A mulher que lançou 16 livros</h2>
+<p>Com apenas 24 anos, Amanda reúne quase uma prateleira inteira com seus livros, esses objetos que sempre foram sua paixão. Graças a isso, resolveu ajudar outros autores a realizar seus sonhos, com exemplares de qualidade impecável.</p>
+<p>Agende sua reunião e vamos publicar!</p></div>
+<div class="foto"><img src="img/amanda.jpg" alt="Amanda com seus livros" onerror="this.remove()"></div>
+</div></section>
+<section class="roxo"><div class="wrap">
+<h2>Vamos publicar o seu livro?</h2>
+<p>Agende sua reunião e conte o que você está escrevendo.</p><br>
+<a class="btn verde" href="#" onclick="this.href=zap('Olá! Quero agendar uma reunião.')">Agendar reunião</a>
+</div></section>
+</main>
+<div id="rodape"></div>
+<script src="js/layout.js"></script>
+<script src="js/conteudo.js"></script>
 </body>
 </html>
