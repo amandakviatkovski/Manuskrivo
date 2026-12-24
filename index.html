@@ -415,32 +415,33 @@ const areas = [
   { id:'marketing', label:'Marketing' }
 ];
 
-/* LIVROS — caminho exato do livro 5 com fallback */
+/* LIVROS — caminhos atualizados para fotos/livros/ */
 const livros = [
   { id:1, titulo:'Garoto em fúria', autor:'Murilo Bellim', genero:'Romance',
-    capa:'fotos/Garoto em fúria - murilo bellim.png',
+    capa:'fotos/livros/Garoto em fúria - murilo bellim.png',
     link:'https://link.amazon/B07U8cKlS' },
   { id:2, titulo:'A primavera é escura sem as suas cores', autor:'Amanda Kviatkovski', genero:'Poesia',
-    capa:'fotos/a primavera é escura sem as suas cores - amanda Kviatkovski.jpg',
+    capa:'fotos/livros/a primavera é escura sem as suas cores - amanda Kviatkovski.jpg',
     link:'https://link.amazon/B0ioAwtvf' },
   { id:3, titulo:'Celeiro entre mundos', autor:'Amanda Kviatkovski', genero:'Crônicas',
-    capa:'fotos/celeiro entre mundo - amanda Kviatkovski.jpg',
+    capa:'fotos/livros/celeiro entre mundo - amanda Kviatkovski.jpg',
     link:'https://link.amazon/B0csfDKWB' },
   { id:4, titulo:'Forte como uma árvore, frágil como um galho seco', autor:'Amanda Kviatkovski', genero:'Poesia',
-    capa:'fotos/forte como uma arvore - amanda Kviatkovski.jpg',
+    capa:'fotos/livros/forte como uma arvore - amanda Kviatkovski.jpg',
     link:'https://link.amazon/B038sX9km' },
   { id:5, titulo:'Poesias e xícaras de café (às vezes chá)', autor:'Amanda Kviatkovski', genero:'Poesia',
-    capa:'fotos/poesias e xícaras de café às vezes  chá - amanda Kviatkovski.jpg',
-    capaFallback:'fotos/poesias e xícaras de café (às vezes chá) - amanda Kviatkovski.jpg',
+    capa:'fotos/livros/poesias e xícaras de café às vezes  chá - amanda Kviatkovski.jpg',
+    capaFallback:'fotos/livros/poesias e xícaras de café às vezes chá - amanda Kviatkovski.jpg',
     link:'https://link.amazon/B00utetAj' }
 ];
 
+/* AUTORES — caminhos atualizados para fotos/autores/ */
 const autores = [
-  { id:1, nome:'Amanda Kviatkovski', bio:'Poeta e cronista — fundadora da Manuskrivo', foto:'fotos/amanda kviatkovski.JPEG' },
-  { id:2, nome:'Murilo Bellim', bio:'Autor de "Garoto em fúria"', foto:'autor2.jpg' },
-  { id:3, nome:'Juliana Silva', bio:'Fantasia e aventura', foto:'autor3.jpg' },
-  { id:4, nome:'Lucas Costa', bio:'Suspense e mistério', foto:'autor4.jpg' },
-  { id:5, nome:'Marina Alves', bio:'Crônicas do cotidiano', foto:'autor5.jpg' }
+  { id:1, nome:'Amanda Kviatkovski', bio:'Poeta e cronista — fundadora da Manuskrivo', foto:'fotos/autores/amanda kviatkovski.JPEG' },
+  { id:2, nome:'Murilo Bellim', bio:'Autor de "Garoto em fúria"', foto:'fotos/autores/autor2.jpg' },
+  { id:3, nome:'Juliana Silva', bio:'Fantasia e aventura', foto:'fotos/autores/autor3.jpg' },
+  { id:4, nome:'Lucas Costa', bio:'Suspense e mistério', foto:'fotos/autores/autor4.jpg' },
+  { id:5, nome:'Marina Alves', bio:'Crônicas do cotidiano', foto:'fotos/autores/autor5.jpg' }
 ];
 
 const posts = [
@@ -555,13 +556,13 @@ function pageHome(){
 
           <div class="capas">
             <div class="capa capa-esq">
-              <img src="fotos/a primavera é escura sem as suas cores - amanda Kviatkovski.jpg" alt="Capa do livro 1" onerror="this.style.display='none'">
+              <img src="fotos/livros/a primavera é escura sem as suas cores - amanda Kviatkovski.jpg" alt="Capa do livro 1" onerror="this.style.display='none'">
             </div>
             <div class="capa capa-meio">
-              <img src="fotos/celeiro entre mundo - amanda Kviatkovski.jpg" alt="Capa do livro 2" onerror="this.style.display='none'">
+              <img src="fotos/livros/celeiro entre mundo - amanda Kviatkovski.jpg" alt="Capa do livro 2" onerror="this.style.display='none'">
             </div>
             <div class="capa capa-dir">
-              <img src="fotos/forte como uma arvore - amanda Kviatkovski.jpg" alt="Capa do livro 3" onerror="this.style.display='none'">
+              <img src="fotos/livros/forte como uma arvore - amanda Kviatkovski.jpg" alt="Capa do livro 3" onerror="this.style.display='none'">
             </div>
           </div>
         </div>
@@ -643,8 +644,8 @@ function pageHome(){
       <div class="about-frame">
         <div class="shelf-bg"></div>
         <div class="about-photo">
-          <img src="fotos/amanda kviatkovski.JPEG" alt="Amanda Kviatkovski, fundadora da Manuskrivo" onerror="this.style.display='none'">
-          <span>Foto da Amanda<br><small>fotos/amanda kviatkovski.JPEG</small></span>
+          <img src="fotos/autores/amanda kviatkovski.JPEG" alt="Amanda Kviatkovski, fundadora da Manuskrivo" onerror="this.style.display='none'">
+          <span>Foto da Amanda<br><small>fotos/autores/amanda kviatkovski.JPEG</small></span>
         </div>
       </div>
     </div>
@@ -795,7 +796,6 @@ function renderRoute(){
     }
   } else {
     const id = hash.replace('#','');
-    // Se já estamos na home e o elemento existe, apenas rola
     if(document.querySelector('.hero-viva') && id && document.getElementById(id)){
       const el = document.getElementById(id);
       if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
