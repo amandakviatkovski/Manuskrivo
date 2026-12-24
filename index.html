@@ -86,9 +86,19 @@ img{max-width:100%;display:block}
 .cursor{display:inline-block;width:3px;height:.9em;margin-left:3px;vertical-align:-.08em;background:var(--roxo);animation:pisca .8s steps(1) infinite}
 @keyframes pisca{50%{opacity:0}}
 
-/* BANNER */
+/* BANNER: CAPAS + MOLDURA RETANGULAR + 3 ÍCONES NOS CANTOS */
 .hero-viva-books{min-width:0;width:100%;max-width:540px;justify-self:center}
-.capas{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:center;padding:24px 0}
+.capas-area{position:relative;padding:56px 58px}
+.capas-area::before{
+  content:"";
+  position:absolute;
+  inset:28px 34px;
+  border:1.5px solid rgba(86,5,110,.28);
+  border-radius:16px;
+  pointer-events:none;
+  z-index:1;
+}
+.capas{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:center;padding:24px 0}
 .capa{position:relative;aspect-ratio:13.97 / 21.59;border-radius:8px;overflow:hidden;background:var(--roxo-claro);border:none;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:var(--sombra-forte);transition:transform .3s}
 .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .capa-esq{transform:rotate(-6deg);margin-right:-14px}
@@ -98,16 +108,12 @@ img{max-width:100%;display:block}
 .capas:hover .capa-meio{transform:translateY(-10px)}
 .capas:hover .capa-dir{transform:rotate(9deg) translateX(6px)}
 
-.capas-area{position:relative;padding:48px 56px}
-.flutua{position:absolute;z-index:3;width:48px;height:48px;border-radius:50%;background:var(--branco);border:1px solid var(--borda);display:flex;align-items:center;justify-content:center;color:var(--roxo);box-shadow:var(--sombra-forte);animation:flutuar 5s ease-in-out infinite}
+.flutua{position:absolute;z-index:3;width:48px;height:48px;border-radius:50%;background:var(--branco);border:1.5px solid rgba(86,5,110,.35);display:flex;align-items:center;justify-content:center;color:var(--roxo);box-shadow:var(--sombra-forte);animation:flutuar 5s ease-in-out infinite}
 .flutua svg{width:22px;height:22px}
-.f1{top:4%;left:0%;animation-delay:0s}
-.f2{top:44%;left:-4%;animation-delay:1.2s}
-.f3{bottom:4%;left:2%;animation-delay:2.4s}
-.f4{top:6%;right:-2%;animation-delay:.6s}
-.f5{top:48%;right:4%;animation-delay:1.8s}
-.f6{bottom:2%;right:0%;animation-delay:3s}
-@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.f1{top:4px;left:10px;animation-delay:0s}
+.f2{top:4px;right:10px;animation-delay:1.2s}
+.f3{bottom:4px;left:10px;animation-delay:2.4s}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.flutua{animation:none}}
 
 /* SEÇÕES */
@@ -293,7 +299,7 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .services-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:768px){
-  /* NAVBAR mobile: logo centralizado, 3 pontinhos à direita */
+  /* NAVBAR mobile */
   .nav-inner{height:64px;justify-content:center}
   .logo{margin:0 auto}
   .logo img{height:38px}
@@ -325,6 +331,7 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .hero-viva-text .btn-primary{order:3}
   .btn{padding:12px 20px;font-size:.85rem}
   .capas-area{padding:20px 10px}
+  .capas-area::before{display:none}
   .capas{padding:10px 0}
   .capa{border-radius:6px}
   .flutua{width:30px;height:30px}
@@ -332,19 +339,12 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .f1{top:2%;left:0}
   .f2{top:40%;left:-2%}
   .f3{bottom:2%;left:2%}
-  .f4{top:4%;right:0}
-  .f5{top:44%;right:2%}
-  .f6{bottom:0;right:0}
 
   .section{padding:44px 0}
 
-  /* TAGS E TÍTULOS CENTRALIZADOS NO MOBILE (somente cabeçalhos de seção) */
+  /* TAGS E TÍTULOS CENTRALIZADOS NO MOBILE */
   .section-head{
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    gap:8px;
-    margin-bottom:24px;
+    flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:24px;
   }
   .section-head > div{width:100%;text-align:center}
   .section-head .eyebrow{text-align:center}
@@ -356,16 +356,13 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .page-header h1{text-align:center}
   .page-header p{text-align:center;margin:0 auto}
 
-  /* Botões "ver todos" no mobile: embaixo */
   .section-head > .btn{display:none}
   .center-cta-mobile{display:block;text-align:center;margin-top:22px}
 
-  /* FILTROS mobile centralizados */
   .filtros{margin-bottom:20px;justify-content:center}
   .filtros-desktop{display:none}
   .filtro-mobile-wrap{display:inline-flex}
 
-  /* SERVIÇOS mobile */
   .services-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .service-card{padding:16px 12px;gap:8px}
   .service-card p{display:none}
@@ -377,7 +374,6 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .tag-mobile{display:inline}
   .service-more{font-size:.7rem}
 
-  /* PILARES mobile */
   .pilares-grid{grid-template-columns:1fr;gap:12px}
   .pilar{padding:18px 16px;gap:12px}
   .pilar .pilar-icon{width:38px;height:38px}
@@ -385,17 +381,14 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .pilar h4{font-size:.86rem}
   .pilar p{font-size:.78rem}
 
-  /* LIVROS mobile */
   .books-grid{grid-template-columns:repeat(2,1fr);gap:16px;max-width:300px;margin:0 auto}
   .book-meta h3{font-size:.82rem}
   .book-meta span{font-size:.66rem}
 
-  /* AUTORES mobile */
   .autores-grid{grid-template-columns:repeat(2,1fr);gap:16px}
   .autor-frame h3{font-size:.9rem}
   .autor-frame p{font-size:.68rem}
 
-  /* SOBRE mobile */
   .about-grid{display:block}
   .about-logo{display:none}
   .about-frame{display:none}
@@ -411,19 +404,16 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .about-photo-mobile img{width:100%;height:100%;object-fit:cover}
   .about-text .btn-primary{margin-left:auto;margin-right:auto}
 
-  /* BLOG mobile */
   .bento-tag{display:none}
   #blog .bento .bento-item:nth-child(n+4){display:none}
   .bento{grid-template-columns:1fr;grid-auto-rows:150px}
   .bento-item.big,.bento-item.wide,.bento-item.tall{grid-column:span 1;grid-row:span 1}
 
-  /* FOOTER mobile */
   .footer-grid{grid-template-columns:1fr;gap:24px}
   .footer-brand .logo img{height:32px}
   .footer-col h4{margin-bottom:8px}
   .footer-bottom{flex-direction:column;align-items:flex-start;gap:8px}
 
-  /* MODAL mobile */
   .modal{padding:20px;max-width:94vw}
   .modal h2{font-size:1.2rem}
   .modal-actions .btn{width:100%;justify-content:center}
@@ -692,11 +682,8 @@ function pageHome(){
       <div class="hero-viva-books">
         <div class="capas-area">
           <span class="flutua f1" title="Edição de texto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-          <span class="flutua f2" title="Diagramação" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
-          <span class="flutua f3" title="Avaliação do enredo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></span>
-          <span class="flutua f4" title="Design da capa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 3v18"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg></span>
-          <span class="flutua f5" title="Publicação" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
-          <span class="flutua f6" title="Tráfego pago / divulgação" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span>
+          <span class="flutua f2" title="Design e diagramação" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 3v18"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg></span>
+          <span class="flutua f3" title="Publicação" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
 
           <div class="capas">
             <div class="capa capa-esq">
@@ -876,33 +863,63 @@ function pageContato(){
 
 function pagePrivacidade(){
   return `
-  <div class="page-header"><div class="container"><div class="eyebrow">Legal</div><h1>Política de Privacidade</h1><p>Última atualização: [DATA].</p></div></div>
+  <div class="page-header"><div class="container"><div class="eyebrow">Legal</div><h1>Política de Privacidade</h1><p>Última atualização: 2026.</p></div></div>
   <section class="legal">
-    <p>A presente Política de Privacidade descreve como a <strong>[RAZÃO SOCIAL]</strong>, inscrita no CNPJ sob o nº <strong>[CNPJ]</strong>, com sede em <strong>[ENDEREÇO]</strong>, doravante denominada <strong>Manuskrivo</strong>, coleta, utiliza, armazena e protege os dados pessoais dos usuários do site <strong>[DOMÍNIO]</strong>, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 – LGPD).</p>
+    <p>A presente Política de Privacidade descreve como a <strong>Manuskrivo</strong>, atuando como pessoa física sob a titularidade de <strong>Amanda Kviatkovski</strong>, inscrita no CPF sob o nº <strong>***-268-079-**</strong>, com atendimento exclusivamente online e domicílio na cidade de <strong>Guaramirim/SC</strong>, coleta, utiliza, armazena e protege os dados pessoais dos usuários do site, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 – LGPD).</p>
+
     <h2>1. Dados coletados</h2>
     <p>A Manuskrivo poderá coletar os seguintes dados pessoais, fornecidos voluntariamente pelo usuário:</p>
-    <ul><li>Nome completo;</li><li>Endereço de e-mail;</li><li>Número de telefone/WhatsApp;</li><li>Informações contidas em mensagens enviadas por meio dos canais de contato;</li><li>Dados de navegação, como endereço IP, tipo de navegador, páginas acessadas e data/hora de acesso.</li></ul>
+    <ul>
+      <li>Nome completo;</li>
+      <li>Número de telefone/WhatsApp;</li>
+      <li>Informações contidas em mensagens enviadas por meio do canal de contato (WhatsApp);</li>
+      <li>Dados de navegação, como endereço IP, tipo de navegador, páginas acessadas e data/hora de acesso.</li>
+    </ul>
+
     <h2>2. Finalidade do tratamento</h2>
-    <p>Os dados coletados serão utilizados para as seguintes finalidades:</p>
-    <ul><li>Atendimento ao usuário e elaboração de orçamentos;</li><li>Prestação dos serviços contratados;</li><li>Envio de comunicações relacionadas aos serviços;</li><li>Melhoria da experiência de navegação e do site;</li><li>Cumprimento de obrigações legais e regulatórias.</li></ul>
+    <p>Os dados coletados serão utilizados exclusivamente para as seguintes finalidades:</p>
+    <ul>
+      <li>Atendimento ao usuário e elaboração de orçamentos;</li>
+      <li>Envio de comunicações relacionadas aos serviços contratados;</li>
+      <li>Prestação dos serviços editoriais contratados;</li>
+      <li>Melhoria da experiência de navegação e do site;</li>
+      <li>Cumprimento de obrigações legais e regulatórias.</li>
+    </ul>
+
     <h2>3. Base legal</h2>
-    <p>O tratamento dos dados pessoais fundamenta-se nas seguintes bases legais previstas na LGPD: consentimento do titular, execução de contrato, cumprimento de obrigação legal ou regulatória e legítimo interesse.</p>
+    <p>O tratamento dos dados pessoais fundamenta-se preponderantemente no <strong>consentimento do titular</strong> (art. 7º, I, da LGPD), bem como na execução de contrato ou de procedimentos preliminares (art. 7º, V) e no cumprimento de obrigação legal ou regulatória (art. 7º, II).</p>
+
     <h2>4. Compartilhamento de dados</h2>
-    <p>A Manuskrivo não vende nem compartilha dados pessoais com terceiros, exceto quando necessário para a prestação dos serviços contratados ou para cumprimento de obrigação legal.</p>
+    <p>A Manuskrivo não vende nem compartilha dados pessoais com terceiros, exceto quando estritamente necessário para a prestação dos serviços contratados ou para cumprimento de obrigação legal.</p>
+
     <h2>5. Cookies</h2>
-    <p>O site poderá utilizar cookies e tecnologias similares para melhorar a experiência do usuário e realizar análises de tráfego. O usuário pode gerenciar ou desabilitar os cookies nas configurações do navegador.</p>
+    <p>O site poderá utilizar cookies e tecnologias similares para melhorar a experiência do usuário e realizar análises de tráfego. O usuário pode gerenciar ou desabilitar os cookies nas configurações do seu navegador.</p>
+
     <h2>6. Direitos do titular</h2>
     <p>Nos termos do art. 18 da LGPD, o titular dos dados pessoais tem direito a:</p>
-    <ul><li>Confirmação da existência de tratamento;</li><li>Acesso aos dados;</li><li>Correção de dados incompletos, inexatos ou desatualizados;</li><li>Anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos;</li><li>Portabilidade dos dados;</li><li>Eliminação dos dados tratados com base no consentimento;</li><li>Informação sobre as entidades com as quais os dados foram compartilhados;</li><li>Revogação do consentimento.</li></ul>
-    <p>Para exercer seus direitos, o titular deverá entrar em contato pelo e-mail <strong>[E-MAIL DO ENCARREGADO]</strong>.</p>
+    <ul>
+      <li>Confirmação da existência de tratamento;</li>
+      <li>Acesso aos dados;</li>
+      <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+      <li>Anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos;</li>
+      <li>Portabilidade dos dados;</li>
+      <li><strong>Eliminação (exclusão) dos dados</strong> tratados com base no consentimento;</li>
+      <li>Informação sobre as entidades com as quais os dados foram compartilhados;</li>
+      <li>Revogação do consentimento.</li>
+    </ul>
+    <p>O titular pode solicitar a exclusão dos seus dados a qualquer momento pelo WhatsApp <strong>+55 47 98893-5676</strong>.</p>
+
     <h2>7. Segurança dos dados</h2>
-    <p>A Manuskrivo adota medidas técnicas e administrativas aptas a proteger os dados pessoais de acessos não autorizados e de situações acidentais ou ilícitas de destruição, perda, alteração, comunicação ou difusão.</p>
+    <p>A Manuskrivo adota medidas técnicas e administrativas aptas a proteger os dados pessoais de acessos não autorizados e de situações acidentais ou ilícitas de destruição, perda, alteração, comunicação ou difusão, incluindo o uso de <strong>criptografia</strong> e a <strong>troca periódica de senhas do sistema</strong>.</p>
+
     <h2>8. Retenção dos dados</h2>
-    <p>Os dados pessoais serão armazenados pelo período necessário ao cumprimento das finalidades para as quais foram coletados, observados os prazos legais aplicáveis.</p>
+    <p>Os dados pessoais serão armazenados pelo período necessário ao cumprimento das finalidades para as quais foram coletados ou até que o titular solicite a sua exclusão, observados os prazos legais aplicáveis.</p>
+
     <h2>9. Alterações desta Política</h2>
     <p>A Manuskrivo reserva-se o direito de alterar esta Política de Privacidade a qualquer momento. As alterações serão publicadas nesta página, com indicação da data da última atualização.</p>
-    <h2>10. Contato</h2>
-    <p>Em caso de dúvidas sobre esta Política de Privacidade ou sobre o tratamento de dados pessoais, entre em contato pelo e-mail <strong>[E-MAIL DO ENCARREGADO]</strong> ou pelo endereço <strong>[ENDEREÇO]</strong>.</p>
+
+    <h2>10. Contato e Encarregado (DPO)</h2>
+    <p>Em caso de dúvidas sobre esta Política de Privacidade ou para exercer seus direitos, entre em contato exclusivamente pelo WhatsApp <strong>+55 47 98893-5676</strong>. Nos termos da Resolução CD/ANPD nº 02/2022, a Controladora está dispensada de indicar um Encarregado (DPO) em razão de seu porte (agente de tratamento de pequeno porte / pessoa física), permanecendo este canal como meio oficial para atendimento ao titular.</p>
   </section>
   `;
 }
