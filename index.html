@@ -56,14 +56,16 @@ img{max-width:100%;display:block}
 .btn-ghost{background:var(--cinza);color:var(--roxo)}
 .btn-ghost:hover{background:var(--roxo);color:#fff}
 
-/* NAVBAR */
+/* NAVBAR — itens alinhados à esquerda */
 .navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--borda)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px;position:relative}
+.nav-left{display:flex;align-items:center;gap:32px}
+.nav-right{display:flex;align-items:center;gap:12px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo img{height:44px;width:auto;object-fit:contain;border-radius:0}
 .logo .logo-fallback{font-family:var(--font-titulo);font-size:1.4rem;font-weight:800;color:var(--preto);display:none}
 .logo .logo-fallback span{color:var(--roxo-neon)}
-.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links{display:flex;gap:24px;list-style:none;align-items:center}
 .nav-links a{font-size:.86rem;font-weight:500;position:relative;color:var(--preto)}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--verde);transition:.25s}
 .nav-links a:hover::after{width:100%}
@@ -85,10 +87,6 @@ img{max-width:100%;display:block}
 .highlight-box::after{right:-4px;bottom:-5px}
 .cursor{display:inline-block;width:3px;height:.9em;margin-left:3px;vertical-align:-.08em;background:var(--roxo);animation:pisca .8s steps(1) infinite}
 @keyframes pisca{50%{opacity:0}}
-
-.hero-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.pill{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:500;color:var(--cinza-texto);background:var(--cinza);border:1px solid var(--borda);padding:8px 13px;border-radius:8px}
-.pill svg{width:14px;height:14px;color:var(--roxo)}
 
 /* BANNER: 3 CAPAS + 6 ÍCONES */
 .hero-viva-books{min-width:0;width:100%;max-width:540px;justify-self:center}
@@ -127,10 +125,21 @@ img{max-width:100%;display:block}
 .eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--roxo);margin-bottom:16px;font-family:'DM Sans',sans-serif}
 .section.dark .eyebrow{color:var(--verde)}
 
+/* FILTRO DROPDOWN */
 .filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
-.filtro-btn{padding:10px 20px;border-radius:var(--radius);border:1.5px solid var(--borda);background:#fff;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.82rem;cursor:pointer;transition:.25s;color:var(--preto)}
-.filtro-btn:hover{border-color:var(--roxo);color:var(--roxo)}
-.filtro-btn.active{background:var(--preto);color:#fff;border-color:var(--preto)}
+.filtro-wrap{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:var(--radius);
+  border:1.5px solid var(--borda);background:#fff;
+  font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:600;
+  color:var(--preto);cursor:pointer;position:relative;
+}
+.filtro-wrap:focus-within{border-color:var(--roxo)}
+.filtro-label{color:var(--cinza-texto);font-weight:500}
+.filtro-select{
+  border:none;background:transparent;font-family:'DM Sans',sans-serif;
+  font-weight:600;font-size:.84rem;color:var(--preto);cursor:pointer;outline:none;
+}
 
 /* SERVIÇOS EM 4 COLUNAS */
 .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -171,6 +180,8 @@ img{max-width:100%;display:block}
 .book-meta h3{font-size:.95rem;margin-bottom:2px;line-height:1.25;font-family:var(--font-titulo);font-weight:600}
 .book-meta span{font-size:.72rem;color:var(--roxo);font-weight:600}
 
+.center-cta-mobile{display:none}
+
 .autores-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
 .autor-frame{border:1px solid var(--borda);border-radius:var(--radius);overflow:hidden;background:#fff;text-align:center;padding-bottom:18px;transition:.3s}
 .autor-frame:hover{transform:translateY(-5px);box-shadow:var(--sombra)}
@@ -182,22 +193,18 @@ img{max-width:100%;display:block}
 #kits{display:none}
 
 .pilares-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.pilar{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:28px;background:rgba(255,255,255,.04);display:flex;gap:18px;align-items:flex-start}
-.pilar .pilar-icon{width:48px;height:48px;border-radius:var(--radius);background:var(--verde);color:var(--preto);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.pilar .pilar-icon svg{width:24px;height:24px}
-.pilar h4{font-family:var(--font-titulo);font-size:.92rem;margin-bottom:6px;color:#fff;font-weight:700}
-.pilar p{font-size:.84rem;color:rgba(255,255,255,.72)}
+.pilar{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:24px;background:rgba(255,255,255,.04);display:flex;gap:16px;align-items:flex-start}
+.pilar .pilar-icon{width:44px;height:44px;border-radius:var(--radius);background:var(--verde);color:var(--preto);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pilar .pilar-icon svg{width:22px;height:22px}
+.pilar h4{font-family:var(--font-titulo);font-size:.9rem;margin-bottom:4px;color:#fff;font-weight:700}
+.pilar p{font-size:.82rem;color:rgba(255,255,255,.72)}
 
-/* QUEM SOMOS / SOBRE */
-.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.about-logo{margin-bottom:16px}
-.about-logo img{height:40px;width:auto;object-fit:contain}
-.about-text h2{font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.12;margin-bottom:20px;font-family:var(--font-titulo);font-weight:700}
-.about-text p{color:var(--cinza-texto);margin-bottom:16px;font-size:.95rem}
-.about-frame{border:1px solid var(--borda);border-radius:var(--radius);padding:18px;background:#fff;position:relative;box-shadow:var(--sombra)}
-.about-frame .shelf-bg{position:absolute;inset:0;border-radius:var(--radius);background-image:repeating-linear-gradient(0deg,transparent 0 64px,rgba(86,5,110,.08) 64px 66px);pointer-events:none}
-.about-photo{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#f3e5f5,var(--roxo-neon));position:relative;z-index:2;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-titulo);font-size:1.1rem;text-align:center;padding:20px}
-.about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* SOBRE — novo layout limpo */
+.about-single{max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start}
+.about-single h2{font-size:clamp(1.8rem,3.2vw,2.4rem);line-height:1.12;margin-bottom:16px;font-family:var(--font-titulo);font-weight:700}
+.about-single p{color:var(--cinza-texto);margin-bottom:14px;font-size:.95rem}
+.about-photo-inline{width:140px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;margin:4px 0 18px}
+.about-photo-inline img{width:100%;height:100%;object-fit:cover}
 
 /* FOOTER */
 footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px solid var(--roxo)}
@@ -265,24 +272,17 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .menu-mobile{display:block;font-size:1.5rem}
   .nav-links{
     display:none;
-    position:absolute;
-    top:100%;
-    left:0;
-    right:0;
-    background:#fff;
-    flex-direction:column;
-    padding:16px 24px;
-    gap:12px;
+    position:absolute;top:100%;left:0;right:0;
+    background:#fff;flex-direction:column;
+    padding:16px 24px;gap:12px;
     border-bottom:1px solid var(--borda);
     box-shadow:0 10px 20px rgba(0,0,0,.08);
-    z-index:99;
+    z-index:99;align-items:flex-start;
   }
   .nav-links.mobile-open{display:flex}
-  .nav-links a{font-size:.95rem}
+  .nav-links a{font-size:.95rem;width:100%}
   .mobile-only{display:block}
   .mobile-only a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px solid var(--preto);border-radius:var(--radius);font-weight:600;font-size:.85rem}
-  .hero-viva-grid{grid-template-columns:1fr;gap:28px}
-  .hero-viva-books{margin-top:0;max-width:460px}
   .about-grid{grid-template-columns:1fr;gap:32px}
   .books-grid,.autores-grid{grid-template-columns:repeat(3,1fr);gap:18px}
   .pilares-grid{grid-template-columns:1fr}
@@ -292,60 +292,102 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .services-grid{grid-template-columns:repeat(2,1fr);gap:16px}
 }
 @media(max-width:768px){
-  .hero-viva{padding:40px 0 56px}
-  .hero-viva-text h1{font-size:clamp(1.8rem,8vw,2.4rem);margin-bottom:18px}
-  .hero-pills{gap:6px;margin-bottom:18px}
-  .pill{font-size:.68rem;padding:6px 10px}
+  /* HERO mobile: centralizado, ordem título -> livros -> botão */
+  .hero-viva{padding:36px 0 48px}
+  .hero-viva-grid{
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;gap:22px;
+  }
+  .hero-viva-text{display:contents}
+  .hero-viva-text h1{
+    order:1;text-align:center;
+    font-size:clamp(1.9rem,7.6vw,2.5rem);
+    margin-bottom:0;
+  }
+  .hero-viva-books{order:2;max-width:330px;width:100%}
+  .hero-viva-text .btn-primary{order:3}
+  .hero-pills{display:none}
   .btn{padding:12px 20px;font-size:.85rem}
-  .capas-area{padding:24px 12px}
-  .capas{padding:12px 0}
+  .capas-area{padding:20px 10px}
+  .capas{padding:10px 0}
   .capa{border-radius:6px}
-  .flutua{width:32px;height:32px}
-  .flutua svg{width:16px;height:16px}
+  .flutua{width:30px;height:30px}
+  .flutua svg{width:14px;height:14px}
   .f1{top:2%;left:0}
   .f2{top:40%;left:-2%}
   .f3{bottom:2%;left:2%}
   .f4{top:4%;right:0}
   .f5{top:44%;right:2%}
   .f6{bottom:0;right:0}
-  .section{padding:48px 0}
-  .section-head{margin-bottom:28px}
-  .section-head h2{font-size:1.6rem}
+
+  .section{padding:44px 0}
+  .section-head{margin-bottom:24px}
+  .section-head h2{font-size:1.55rem}
   .section-head p{font-size:.88rem}
-  .services-grid{grid-template-columns:1fr}
-  .books-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+
+  /* SERVIÇOS mobile: 2 colunas, sem descrição */
+  .services-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .service-card{padding:16px 12px;gap:8px}
+  .service-card p{display:none}
+  .service-icon{width:38px;height:38px}
+  .service-icon svg{width:20px;height:20px}
+  .service-card h3{font-size:.86rem;line-height:1.2}
+  .service-tag{font-size:.5rem;padding:3px 6px}
+  .service-more{font-size:.7rem}
+  .filtros{margin-bottom:20px}
+
+  /* PILARES mobile: 1 coluna, compacto */
+  .pilares-grid{grid-template-columns:1fr;gap:12px}
+  .pilar{padding:18px 16px;gap:12px}
+  .pilar .pilar-icon{width:38px;height:38px}
+  .pilar .pilar-icon svg{width:19px;height:19px}
+  .pilar h4{font-size:.86rem}
+  .pilar p{font-size:.78rem}
+
+  /* LIVROS mobile: 2 colunas, capa menor, botão embaixo */
+  .books-grid{grid-template-columns:repeat(2,1fr);gap:16px;max-width:320px;margin:0 auto}
+  .book-meta h3{font-size:.82rem}
+  .book-meta span{font-size:.66rem}
+  #livros .section-head .btn{display:none}
+  .center-cta-mobile{display:block;text-align:center;margin-top:22px}
+
+  /* AUTORES mobile: 2 colunas */
   .autores-grid{grid-template-columns:repeat(2,1fr);gap:16px}
-  .book-meta h3{font-size:.85rem}
-  .book-meta span{font-size:.68rem}
   .autor-frame h3{font-size:.9rem}
   .autor-frame p{font-size:.68rem}
+
+  /* SOBRE mobile: foto pequena sem moldura */
+  .about-single{max-width:100%;align-items:flex-start}
+  .about-single h2{font-size:1.6rem}
+  .about-single p{font-size:.9rem}
+  .about-photo-inline{width:120px;margin:2px 0 14px;border-radius:10px}
+
+  /* BENTO mobile */
   .bento{grid-template-columns:1fr;grid-auto-rows:150px}
   .bento-item.big,.bento-item.wide,.bento-item.tall{grid-column:span 1;grid-row:span 1}
+
+  /* FOOTER mobile */
   .footer-grid{grid-template-columns:1fr;gap:24px}
   .footer-brand .logo img{height:32px}
   .footer-col h4{margin-bottom:8px}
   .footer-bottom{flex-direction:column;align-items:flex-start;gap:8px}
-  .about-photo{max-width:240px;margin:0 auto}
-  .about-logo img{height:32px}
-  .about-text h2{font-size:1.6rem}
+
+  /* MODAL mobile */
   .modal{padding:20px;max-width:94vw}
   .modal h2{font-size:1.2rem}
   .modal-actions .btn{width:100%;justify-content:center}
-  .page-header{padding:40px 0 24px}
-  .page-header h1{font-size:1.8rem}
-  .legal{padding:40px 0 64px}
+
+  .page-header{padding:36px 0 22px}
+  .page-header h1{font-size:1.75rem}
+  .legal{padding:36px 0 60px}
   .legal h2{font-size:1.2rem}
 }
 @media(max-width:480px){
-  .hero-viva-text h1{font-size:1.7rem}
-  .books-grid,.autores-grid{gap:12px}
-  .book-meta h3{font-size:.8rem}
-  .autor-frame h3{font-size:.85rem}
-  .section{padding:36px 0}
-  .services-grid{gap:12px}
-  .service-card{padding:18px 16px}
-  .service-card h3{font-size:.95rem}
-  .service-card p{font-size:.78rem}
+  .hero-viva-text h1{font-size:1.8rem}
+  .hero-viva-books{max-width:290px}
+  .books-grid{max-width:290px;gap:12px}
+  .autores-grid{gap:12px}
+  .service-card h3{font-size:.8rem}
   .flutua{display:none}
   .nav-inner{height:56px}
   .logo img{height:30px}
@@ -492,22 +534,26 @@ const posts = [
 function renderNavbar(){
   document.getElementById('navbar').innerHTML = `
     <div class="container nav-inner">
-      <a href="#/" class="logo" aria-label="Manuskrivo — página inicial">
-        <img src="fotos/logotipo fundo branco.png" alt="Manuskrivo"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-        <span class="logo-fallback">Manus<span>krivo</span></span>
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#livros">Livros</a></li>
-        <li><a href="#autores">Autores</a></li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#blog">Notícias</a></li>
-        <li><a href="#contato">Contato</a></li>
-        <li class="mobile-only"><a href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento." target="_blank">Orçamento →</a></li>
-      </ul>
-      <a href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento." target="_blank" class="nav-cta">Orçamento →</a>
-      <button class="menu-mobile" aria-label="Menu" onclick="toggleMenu()">☰</button>
+      <div class="nav-left">
+        <a href="#/" class="logo" aria-label="Manuskrivo — página inicial">
+          <img src="fotos/logotipo fundo branco.png" alt="Manuskrivo"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+          <span class="logo-fallback">Manus<span>krivo</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#livros">Livros</a></li>
+          <li><a href="#autores">Autores</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#blog">Notícias</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li class="mobile-only"><a href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento." target="_blank">Orçamento →</a></li>
+        </ul>
+      </div>
+      <div class="nav-right">
+        <a href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento." target="_blank" class="nav-cta">Orçamento →</a>
+        <button class="menu-mobile" aria-label="Menu" onclick="toggleMenu()">☰</button>
+      </div>
     </div>
   `;
 }
@@ -589,11 +635,6 @@ function pageHome(){
           <span class="highlight-box"><span id="digitado">manuscrito</span><span class="cursor"></span></span><br>
           em livro publicado.
         </h1>
-        <div class="hero-pills">
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4c0 2-2 3-2 5h-4c0-2-2-3-2-5a4 4 0 0 1 4-4Z"/><path d="M10 15h4M10 19h4"/></svg> Feito por quem escreve</span>
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/></svg> Contrato e direitos seus</span>
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Sem taxas escondidas</span>
-        </div>
         <a href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20publicar%20meu%20livro." target="_blank" class="btn btn-primary">Publique agora →</a>
       </div>
 
@@ -626,7 +667,7 @@ function pageHome(){
     <div class="container">
       <div class="section-head">
         <div><div class="eyebrow">Nossos serviços</div><h2>O que podemos fazer pelo seu livro</h2></div>
-        <p>Filtre por área e clique em qualquer serviço para ver os detalhes completos.</p>
+        <p>Selecione uma área para filtrar e clique em qualquer serviço para ver os detalhes completos.</p>
       </div>
       <div class="filtros" id="filtrosServicos"></div>
       <div class="services-grid" id="gridServicos"></div>
@@ -641,10 +682,10 @@ function pageHome(){
       </div>
       <div class="pilares-grid">
         <div class="pilar"><div class="pilar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h4>Contrato que protege o seu manuscrito</h4><p>Trabalhamos com contrato em todas as etapas. O seu manuscrito está protegido do início ao fim.</p></div></div>
-        <div class="pilar"><div class="pilar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/><path d="M8 7h8M8 11h8"/></svg></div><div><h4>Sem royalties e sem cessão de direitos</h4><p>Você não paga royalties e continua dono dos direitos autorais. O livro é do escritor — sempre foi.</p></div></div>
+        <div class="pilar"><div class="pilar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/><path d="M8 7h8M8 11h8"/></svg></div><div><h4>Sem royalties e sem cessão de direitos</h4><p>Você não paga royalties e continua dono dos direitos autorais. O livro é do escritor.</p></div></div>
         <div class="pilar"><div class="pilar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><h4>Custo menor, qualidade superior</h4><p>Custa menos que uma editora tradicional, com qualidade editorial igual ou superior.</p></div></div>
-        <div class="pilar"><div class="pilar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h4>Análise individual de cada obra</h4><p>Cada livro é único e precisa ser analisado com cuidado antes de definirmos o melhor caminho editorial.</p></div></div>
-        <div class="pilar" style="grid-column:1 / -1"><div class="pilar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4c0 2-2 3-2 5h-4c0-2-2-3-2-5a4 4 0 0 1 4-4Z"/><path d="M10 15h4M10 19h4"/></svg></div><div><h4>A IA não substitui o trabalho crítico do humano</h4><p>Utilizamos inteligência artificial apenas para processos burocráticos e operacionais. A edição, a leitura crítica e todas as decisões editoriais são feitas por um profissional humano. Fique tranquilo: o trabalho é feito por uma pessoa de verdade, com olhar crítico e cuidado com a sua obra.</p></div></div>
+        <div class="pilar"><div class="pilar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h4>Análise individual de cada obra</h4><p>Cada livro é único e analisado com cuidado antes de definirmos o melhor caminho editorial.</p></div></div>
+        <div class="pilar"><div class="pilar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4c0 2-2 3-2 5h-4c0-2-2-3-2-5a4 4 0 0 1 4-4Z"/><path d="M10 15h4M10 19h4"/></svg></div><div><h4>A IA não substitui o trabalho humano</h4><p>Usamos IA apenas em processos burocráticos. A edição e as decisões são feitas por humanos.</p></div></div>
       </div>
     </div>
   </section>
@@ -657,6 +698,9 @@ function pageHome(){
       </div>
       <div class="books-grid">
         ${livros.map(renderBookCard).join('')}
+      </div>
+      <div class="center-cta-mobile">
+        <a href="#/livros" class="btn btn-outline">Ver todos os livros →</a>
       </div>
     </div>
   </section>
@@ -674,24 +718,15 @@ function pageHome(){
   </section>
 
   <section class="section soft" id="sobre">
-    <div class="container about-grid">
-      <div class="about-text">
-        <div class="eyebrow">Sobre</div>
-        <div class="about-logo">
-          <img src="fotos/logotipo fundo branco.png" alt="Manuskrivo" onerror="this.style.display='none'">
-        </div>
-        <h2>A paixão pelos livros que se tornou uma editora</h2>
-        <p>A Manuskrivo é uma editora independente fundada por Amanda Kviatkovski. Nasceu da paixão dela por livros e da certeza de que nenhuma história boa deveria ficar guardada numa gaveta. Aos 24 anos, com 16 obras publicadas, Amanda resolveu abrir as portas para outros autores que sonham em ver o próprio livro nas mãos dos leitores.</p>
-        <p>Hoje, a Manuskrivo reúne cuidado editorial, design e estratégia de publicação em um só lugar, com contrato que protege o manuscrito, sem royalties e com os direitos autorais sempre nas mãos de quem escreveu.</p>
-        <a href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20agendar%20uma%20reuni%C3%A3o." target="_blank" class="btn btn-primary">Agende sua reunião e vamos publicar →</a>
+    <div class="container about-single">
+      <div class="eyebrow">Sobre</div>
+      <h2>A paixão pelos livros que se tornou uma editora</h2>
+      <div class="about-photo-inline">
+        <img src="fotos/autores/amanda kviatkovski.JPEG" alt="Amanda Kviatkovski, fundadora da Manuskrivo" onerror="this.style.display='none'">
       </div>
-      <div class="about-frame">
-        <div class="shelf-bg"></div>
-        <div class="about-photo">
-          <img src="fotos/autores/amanda kviatkovski.JPEG" alt="Amanda Kviatkovski, fundadora da Manuskrivo" onerror="this.style.display='none'">
-          <span>Foto da Amanda<br><small>fotos/autores/amanda kviatkovski.JPEG</small></span>
-        </div>
-      </div>
+      <p>A Manuskrivo é uma editora independente fundada por Amanda Kviatkovski. Nasceu da paixão dela por livros e da certeza de que nenhuma história boa deveria ficar guardada numa gaveta. Aos 24 anos, com 16 obras publicadas, Amanda resolveu abrir as portas para outros autores que sonham em ver o próprio livro nas mãos dos leitores.</p>
+      <p>Hoje, a Manuskrivo reúne cuidado editorial, design e estratégia de publicação em um só lugar, com contrato que protege o manuscrito, sem royalties e com os direitos autorais sempre nas mãos de quem escreveu.</p>
+      <a href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20agendar%20uma%20reuni%C3%A3o." target="_blank" class="btn btn-primary">Agende sua reunião e vamos publicar →</a>
     </div>
   </section>
 
@@ -842,7 +877,6 @@ function renderRoute(){
       renderHomeAndScroll(id);
     }
   }
-  // fecha menu mobile ao navegar
   const links = document.querySelector('.nav-links');
   if(links) links.classList.remove('mobile-open');
 }
@@ -869,7 +903,14 @@ function initServicos(){
   const grid = document.getElementById('gridServicos');
   const filtros = document.getElementById('filtrosServicos');
   if(!grid || !filtros) return;
-  filtros.innerHTML = areas.map((a,i)=>`<button class="filtro-btn ${i===0?'active':''}" data-filtro="${a.id}">${a.label}</button>`).join('');
+  filtros.innerHTML = `
+    <label class="filtro-wrap">
+      <span class="filtro-label">Filtrar por</span>
+      <select id="filtroSelect" class="filtro-select" aria-label="Filtrar serviços">
+        ${areas.map(a=>`<option value="${a.id}">${a.label}</option>`).join('')}
+      </select>
+    </label>
+  `;
   function render(filtro='todos'){
     const lista = filtro==='todos' ? servicos : servicos.filter(s=>s.cat===filtro);
     grid.innerHTML = lista.map(s=>`
@@ -883,13 +924,8 @@ function initServicos(){
     `).join('');
     grid.querySelectorAll('.service-card').forEach(card=>card.addEventListener('click',()=>abrirModalServico(card.dataset.id)));
   }
-  filtros.querySelectorAll('.filtro-btn').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      filtros.querySelectorAll('.filtro-btn').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      render(btn.dataset.filtro);
-    });
-  });
+  const select = document.getElementById('filtroSelect');
+  if(select) select.addEventListener('change', e=>render(e.target.value));
   render('todos');
 }
 
