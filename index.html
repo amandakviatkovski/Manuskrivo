@@ -151,6 +151,7 @@ img{max-width:100%;display:block}
 .service-card h3{font-family:var(--font-titulo);font-size:1.02rem;font-weight:700;line-height:1.25}
 .service-card p{font-size:.8rem;color:var(--cinza-texto);flex-grow:1}
 .service-tag{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--roxo);background:rgba(86,5,110,.08);padding:4px 8px;border-radius:var(--radius);align-self:flex-start}
+.tag-mobile{display:none}
 .service-more{font-size:.76rem;font-weight:700;color:var(--roxo);display:inline-flex;align-items:center;gap:6px;margin-top:2px}
 .service-more svg{width:15px;height:15px}
 
@@ -335,12 +336,16 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .section-head h2{font-size:1.55rem}
   .section-head p{font-size:.88rem}
 
+  /* Botões "ver todos" no mobile: esconder do cabeçalho e mostrar embaixo */
+  .section-head > .btn{display:none}
+  .center-cta-mobile{display:block;text-align:center;margin-top:22px}
+
   /* FILTROS mobile: select "Filtrar por" */
   .filtros{margin-bottom:20px}
   .filtros-desktop{display:none}
   .filtro-mobile-wrap{display:inline-flex}
 
-  /* SERVIÇOS mobile: 2 colunas, sem descrição */
+  /* SERVIÇOS mobile: 2 colunas, sem descrição, tag curta para publicação */
   .services-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .service-card{padding:16px 12px;gap:8px}
   .service-card p{display:none}
@@ -348,6 +353,8 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .service-icon svg{width:20px;height:20px}
   .service-card h3{font-size:.86rem;line-height:1.2}
   .service-tag{font-size:.5rem;padding:3px 6px}
+  .tag-desktop{display:none}
+  .tag-mobile{display:inline}
   .service-more{font-size:.7rem}
 
   /* PILARES mobile: 1 coluna compacta */
@@ -358,31 +365,34 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .pilar h4{font-size:.86rem}
   .pilar p{font-size:.78rem}
 
-  /* LIVROS mobile: 2 colunas, capa menor, botão abaixo */
+  /* LIVROS mobile: 2 colunas, capa menor */
   .books-grid{grid-template-columns:repeat(2,1fr);gap:16px;max-width:300px;margin:0 auto}
   .book-meta h3{font-size:.82rem}
   .book-meta span{font-size:.66rem}
-  #livros .section-head .btn{display:none}
-  .center-cta-mobile{display:block;text-align:center;margin-top:22px}
 
   /* AUTORES mobile: 2 colunas */
   .autores-grid{grid-template-columns:repeat(2,1fr);gap:16px}
   .autor-frame h3{font-size:.9rem}
   .autor-frame p{font-size:.68rem}
 
-  /* SOBRE mobile: eyebrow + título -> foto pequena sem moldura -> texto -> CTA */
+  /* SOBRE mobile: foto maior e centralizada */
   .about-grid{display:block}
   .about-logo{display:none}
   .about-frame{display:none}
   .about-text h2{font-size:1.6rem}
   .about-text p{font-size:.9rem}
   .about-photo-mobile{
-    display:block;width:120px;aspect-ratio:4/5;
-    border-radius:10px;overflow:hidden;margin:2px 0 16px;
+    display:block;width:180px;aspect-ratio:4/5;
+    border-radius:12px;overflow:hidden;
+    margin:4px auto 18px;
   }
   .about-photo-mobile img{width:100%;height:100%;object-fit:cover}
 
-  /* BENTO mobile */
+  /* BLOG mobile: sem tags e só 3 posts na home */
+  .bento-tag{display:none}
+  #blog .bento .bento-item:nth-child(n+4){display:none}
+
+  /* BENTO mobile: 1 coluna */
   .bento{grid-template-columns:1fr;grid-auto-rows:150px}
   .bento-item.big,.bento-item.wide,.bento-item.tall{grid-column:span 1;grid-row:span 1}
 
@@ -730,6 +740,9 @@ function pageHome(){
       <div class="autores-grid">
         ${autores.map(renderAutorCard).join('')}
       </div>
+      <div class="center-cta-mobile">
+        <a href="#/autores" class="btn btn-outline">Ver todos →</a>
+      </div>
     </div>
   </section>
 
@@ -766,6 +779,9 @@ function pageHome(){
       </div>
       <div class="bento">
         ${posts.slice(0,5).map(p=>renderBentoItem(p)).join('')}
+      </div>
+      <div class="center-cta-mobile">
+        <a href="#/noticias" class="btn btn-outline">Ver todas as notícias →</a>
       </div>
     </div>
   </section>
@@ -944,15 +960,20 @@ function initServicos(){
   `;
   function render(filtro='todos'){
     const lista = filtro==='todos' ? servicos : servicos.filter(s=>s.cat===filtro);
-    grid.innerHTML = lista.map(s=>`
-      <button class="service-card" data-id="${s.id}" type="button">
-        <span class="service-tag">${s.tag}</span>
-        <div class="service-icon">${s.icone}</div>
-        <h3>${s.titulo}</h3>
-        <p>${s.resumo}</p>
-        <span class="service-more">Ver detalhes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </button>
-    `).join('');
+    grid.innerHTML = lista.map(s=>{
+      const tagHtml = s.cat === 'publicacao'
+        ? `<span class="service-tag"><span class="tag-desktop">${s.tag}</span><span class="tag-mobile">Publicação</span></span>`
+        : `<span class="service-tag">${s.tag}</span>`;
+      return `
+        <button class="service-card" data-id="${s.id}" type="button">
+          ${tagHtml}
+          <div class="service-icon">${s.icone}</div>
+          <h3>${s.titulo}</h3>
+          <p>${s.resumo}</p>
+          <span class="service-more">Ver detalhes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+      `;
+    }).join('');
     grid.querySelectorAll('.service-card').forEach(card=>card.addEventListener('click',()=>abrirModalServico(card.dataset.id)));
   }
   filtros.querySelectorAll('.filtro-btn').forEach(btn=>{
