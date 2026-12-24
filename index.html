@@ -27,63 +27,22 @@
 }
 
 /* ================= BARRA DE ROLAGEM MINIMALISTA (SÓ AO ROLAR) ================= */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-  scroll-behavior: smooth;
-}
-html.scrolling {
-  scrollbar-color: rgba(126,7,143,.35) transparent;
-}
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-  background: transparent;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-  transition: background .25s ease;
-}
-html.scrolling ::-webkit-scrollbar-thumb {
-  background: rgba(126,7,143,.35);
-  background-clip: content-box;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--roxo);
-  background-clip: content-box;
-}
-::-webkit-scrollbar-button {
-  display: none;
-}
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
+html{scrollbar-width:thin;scrollbar-color:transparent transparent;scroll-behavior:smooth}
+html.scrolling{scrollbar-color:rgba(126,7,143,.35) transparent}
+::-webkit-scrollbar{width:8px;height:8px;background:transparent}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:transparent;border-radius:999px;border:2px solid transparent;background-clip:content-box;transition:background .25s ease}
+html.scrolling ::-webkit-scrollbar-thumb{background:rgba(126,7,143,.35);background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:var(--roxo);background-clip:content-box}
+::-webkit-scrollbar-button{display:none}
+::-webkit-scrollbar-corner{background:transparent}
 
 *{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:'Sora',system-ui,sans-serif;
-  background:var(--branco);
-  color:var(--preto);
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
+body{font-family:'Sora',system-ui,sans-serif;background:var(--branco);color:var(--preto);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.08}
 a{text-decoration:none;color:inherit;transition:.25s}
 img{max-width:100%;display:block}
-
-.container{
-  max-width:1240px;
-  margin:0 auto;
-  padding-left:var(--margem);
-  padding-right:var(--margem);
-}
+.container{max-width:1240px;margin:0 auto;padding-left:var(--margem);padding-right:var(--margem)}
 
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:var(--radius);font-weight:600;font-size:.92rem;cursor:pointer;border:1.5px solid transparent;transition:.25s;font-family:'Sora',sans-serif}
 .btn svg{width:18px;height:18px}
@@ -128,11 +87,18 @@ img{max-width:100%;display:block}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:500;color:var(--cinza-texto);background:var(--cinza);border:1px solid var(--borda);padding:8px 14px;border-radius:8px}
 .pill svg{width:14px;height:14px;color:var(--roxo)}
 
-/* ================= BANNER: CAPAS ================= */
+/* ================= BANNER: CAPAS (SEM TRACEJADO) ================= */
 .hero-viva-books{min-width:0;width:100%;max-width:540px;justify-self:center}
 .capas{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;padding:24px 0}
-.capa{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--roxo-claro);border:2px dashed var(--roxo);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:.72rem;font-weight:600;color:var(--roxo);box-shadow:var(--sombra-forte);transition:transform .3s}
+.capa{
+  position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;
+  background:var(--roxo-claro);
+  border:none; /* sem tracejado */
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  box-shadow:var(--sombra-forte);transition:transform .3s;
+}
 .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.capa span{display:none} /* esconde o texto de placeholder quando há imagem */
 .capa-esq{transform:rotate(-6deg);margin-right:-14px}
 .capa-meio{z-index:2;background:#ead3f0}
 .capa-dir{transform:rotate(6deg);margin-left:-14px}
@@ -194,15 +160,60 @@ img{max-width:100%;display:block}
 .plano-card li{font-size:.75rem;color:var(--cinza-texto);position:relative;padding-left:14px}
 .plano-card li::before{content:"•";position:absolute;left:0;color:var(--roxo);font-weight:700}
 
-.books-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
-.book-frame{border:1px solid var(--borda);border-radius:var(--radius);overflow:hidden;background:#fff;transition:.3s;display:flex;flex-direction:column}
-.book-frame:hover{transform:translateY(-6px);box-shadow:var(--sombra)}
-.book-cover{aspect-ratio:3/4;background:linear-gradient(135deg,var(--roxo),var(--preto));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.3rem;text-align:center;padding:18px}
-.book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.book-cover .spine{position:absolute;left:0;top:0;bottom:0;width:8px;background:rgba(0,0,0,.25)}
-.book-meta{padding:16px 16px 18px}
-.book-meta h3{font-size:1.15rem;margin-bottom:2px;line-height:1.15}
+/* ================= LIVROS (CAPA INTEIRA, SEM MOLDURA, COM SOMBRA) ================= */
+.books-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.book-frame{
+  background:transparent;           /* sem moldura branca */
+  border:none;                      /* sem borda */
+  border-radius:var(--radius);
+  overflow:visible;
+  transition:transform .35s ease;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+  cursor:pointer;
+  text-decoration:none;color:inherit;
+}
+.book-frame:hover{transform:translateY(-8px)}
+.book-cover{
+  position:relative;
+  width:100%;
+  border-radius:8px;
+  overflow:hidden;
+  background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  /* sem aspect-ratio fixo e sem corte: a imagem define a altura */
+  box-shadow:
+    0 18px 30px rgba(9,3,14,.22),
+    0 8px 14px rgba(9,3,14,.14),
+    0 2px 4px rgba(9,3,14,.1);
+  transition:box-shadow .35s ease;
+}
+.book-frame:hover .book-cover{
+  box-shadow:
+    0 28px 44px rgba(9,3,14,.3),
+    0 12px 20px rgba(9,3,14,.18),
+    0 3px 6px rgba(9,3,14,.12);
+}
+.book-cover img{
+  position:static;                  /* imagem no fluxo para manter proporção real */
+  width:100%;
+  height:auto;
+  object-fit:contain;               /* capa inteira, sem cortar */
+  display:block;
+  border-radius:8px;
+}
+.book-cover .spine{display:none}    /* sem lombada artificial */
+.book-cover > span{display:none}    /* sem texto sobreposto */
+
+.book-meta{padding:14px 6px 0}
+.book-meta h3{font-size:1.05rem;margin-bottom:2px;line-height:1.2}
 .book-meta span{font-size:.72rem;color:var(--roxo);font-weight:600}
+
+/* fallback quando a imagem não carrega (mostra bloco degradê) */
+.book-cover.is-empty{
+  aspect-ratio:3/4;
+  background:linear-gradient(135deg,var(--roxo),var(--preto));
+}
 
 .autores-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
 .autor-frame{border:1px solid var(--borda);border-radius:var(--radius);overflow:hidden;background:#fff;text-align:center;padding-bottom:18px;transition:.3s}
@@ -437,13 +448,26 @@ const kits = [
     icone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' }
 ];
 
-/* ================= LIVROS PUBLICADOS (com os arquivos que você subiu no GitHub) ================= */
+/* ================= LIVROS PUBLICADOS =================
+   Para cada livro, adicione o link da Amazon no campo "link".
+   Ex.: link:'https://www.amazon.com.br/dp/XXXXXXXXX'
+========================================================= */
 const livros = [
-  { id:1, titulo:'Garoto em fúria', autor:'Murilo Bellim', genero:'Romance', capa:'fotos/Garoto em fúria - murilo bellim.png' },
-  { id:2, titulo:'A primavera é escura sem as suas cores', autor:'Amanda Kviatkovski', genero:'Poesia', capa:'fotos/a primavera é escura sem as suas cores - amanda Kviatkovski.jpg' },
-  { id:3, titulo:'Celeiro entre mundo', autor:'Amanda Kviatkovski', genero:'Crônicas', capa:'fotos/celeiro entre mundo - amanda Kviatkovski.jpg' },
-  { id:4, titulo:'Forte como uma árvore', autor:'Amanda Kviatkovski', genero:'Poesia', capa:'fotos/forte como uma arvore - amanda Kviatkovski.jpg' },
-  { id:5, titulo:'Poesias e xícaras de café (às vezes chá)', autor:'Amanda Kviatkovski', genero:'Poesia', capa:'fotos/poesias e xícaras de café às vezes chá - amanda Kviatkovski.jpg' }
+  { id:1, titulo:'Garoto em fúria', autor:'Murilo Bellim', genero:'Romance',
+    capa:'fotos/Garoto em fúria - murilo bellim.png',
+    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' /* <-- LINK DA AMAZON DESTE LIVRO */ },
+  { id:2, titulo:'A primavera é escura sem as suas cores', autor:'Amanda Kviatkovski', genero:'Poesia',
+    capa:'fotos/a primavera é escura sem as suas cores - amanda Kviatkovski.jpg',
+    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' /* <-- LINK DA AMAZON DESTE LIVRO */ },
+  { id:3, titulo:'Celeiro entre mundo', autor:'Amanda Kviatkovski', genero:'Crônicas',
+    capa:'fotos/celeiro entre mundo - amanda Kviatkovski.jpg',
+    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' /* <-- LINK DA AMAZON DESTE LIVRO */ },
+  { id:4, titulo:'Forte como uma árvore', autor:'Amanda Kviatkovski', genero:'Poesia',
+    capa:'fotos/forte como uma arvore - amanda Kviatkovski.jpg',
+    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' /* <-- LINK DA AMAZON DESTE LIVRO */ },
+  { id:5, titulo:'Poesias e xícaras de café (às vezes chá)', autor:'Amanda Kviatkovski', genero:'Poesia',
+    capa:'fotos/poesias e xícaras de café às vezes chá - amanda Kviatkovski.jpg',
+    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' /* <-- LINK DA AMAZON DESTE LIVRO */ }
 ];
 
 const autores = [
@@ -504,6 +528,21 @@ function renderFooter(){
   `;
 }
 
+/* ================= CARD DE LIVRO REUTILIZÁVEL ================= */
+function renderBookCard(l){
+  return `
+    <a class="book-frame" href="${l.link}" target="_blank" rel="noopener" aria-label="Comprar ${l.titulo} na Amazon">
+      <div class="book-cover">
+        <img src="${l.capa}" alt="Capa de ${l.titulo}" onerror="this.parentElement.classList.add('is-empty'); this.style.display='none';">
+      </div>
+      <div class="book-meta">
+        <h3>${l.titulo}</h3>
+        <span>${l.autor}</span>
+      </div>
+    </a>
+  `;
+}
+
 /* ================= HOME ================= */
 function pageHome(){
   return `
@@ -516,9 +555,8 @@ function pageHome(){
           em livro publicado.
         </h1>
         <div class="hero-pills">
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/></svg> Contrato protegido</span>
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4c0 2-2 3-2 5h-4c0-2-2-3-2-5a4 4 0 0 1 4-4Z"/><path d="M10 15h4M10 19h4"/></svg> Edição humana</span>
           <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Zero royalties</span>
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/></svg> 16 obras publicadas</span>
         </div>
         <a href="https://wa.me/SEUNUMEROAQUI?text=Ol%C3%A1!%20Quero%20publicar%20meu%20livro." target="_blank" class="btn btn-primary">Publique agora →</a>
       </div>
@@ -530,15 +568,12 @@ function pageHome(){
           <span class="flutua i3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
           <div class="capas">
             <div class="capa capa-esq">
-              <span>COLOQUE SUA IMAGEM AQUI<br>Capa 1</span>
               <img src="fotos/a primavera é escura sem as suas cores - amanda Kviatkovski.jpg" alt="Capa do livro 1" onerror="this.style.display='none'">
             </div>
             <div class="capa capa-meio">
-              <span>COLOQUE SUA IMAGEM AQUI<br>Capa 2</span>
               <img src="fotos/celeiro entre mundo - amanda Kviatkovski.jpg" alt="Capa do livro 2" onerror="this.style.display='none'">
             </div>
             <div class="capa capa-dir">
-              <span>COLOQUE SUA IMAGEM AQUI<br>Capa 3</span>
               <img src="fotos/forte como uma arvore - amanda Kviatkovski.jpg" alt="Capa do livro 3" onerror="this.style.display='none'">
             </div>
           </div>
@@ -581,16 +616,7 @@ function pageHome(){
         <a href="#/livros" class="btn btn-outline">Ver todos os livros →</a>
       </div>
       <div class="books-grid">
-        ${livros.map(l=>`
-          <article class="book-frame">
-            <div class="book-cover">
-              <span class="spine"></span>
-              <img src="${l.capa}" alt="${l.titulo}" onerror="this.style.display='none'">
-              <span>${l.titulo}</span>
-            </div>
-            <div class="book-meta"><h3>${l.titulo}</h3><span>${l.genero} • ${l.autor}</span></div>
-          </article>
-        `).join('')}
+        ${livros.map(renderBookCard).join('')}
       </div>
     </div>
   </section>
@@ -695,12 +721,7 @@ function pageLivros(){
   return `
   <div class="page-header"><div class="container"><div class="eyebrow">Biblioteca</div><h1>Todos os livros</h1><p>Conheça as obras que ajudamos a publicar.</p></div></div>
   <section class="section"><div class="container"><div class="books-grid">
-    ${livros.map(l=>`
-      <article class="book-frame">
-        <div class="book-cover"><span class="spine"></span><img src="${l.capa}" alt="${l.titulo}" onerror="this.style.display='none'"><span>${l.titulo}</span></div>
-        <div class="book-meta"><h3>${l.titulo}</h3><span>${l.genero} • ${l.autor}</span></div>
-      </article>
-    `).join('')}
+    ${livros.map(renderBookCard).join('')}
   </div></div></section>
   `;
 }
