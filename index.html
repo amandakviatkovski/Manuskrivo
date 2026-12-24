@@ -27,15 +27,6 @@
   --font-titulo:'Montserrat',sans-serif;
 }
 
-/* Se você subir a fonte "Morta" no GitHub (ex.: fotos/Morta.woff2), descomente:
-@font-face{
-  font-family:'Morta';
-  src:url('fotos/Morta.woff2') format('woff2');
-  font-weight:700;
-}
-E troque --font-titulo para: 'Morta','Montserrat',sans-serif;
-*/
-
 /* BARRA DE ROLAGEM MINIMALISTA (SÓ AO ROLAR) */
 html{scrollbar-width:thin;scrollbar-color:transparent transparent;scroll-behavior:smooth}
 html.scrolling{scrollbar-color:rgba(86,5,110,.35) transparent}
@@ -98,7 +89,7 @@ img{max-width:100%;display:block}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:500;color:var(--cinza-texto);background:var(--cinza);border:1px solid var(--borda);padding:8px 13px;border-radius:8px}
 .pill svg{width:14px;height:14px;color:var(--roxo)}
 
-/* BANNER: 3 CAPAS + 6 ÍCONES (proporção real 13.97x21.59) */
+/* BANNER: 3 CAPAS + 6 ÍCONES */
 .hero-viva-books{min-width:0;width:100%;max-width:540px;justify-self:center}
 .capas{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:center;padding:24px 0}
 .capa{position:relative;aspect-ratio:13.97 / 21.59;border-radius:8px;overflow:hidden;background:var(--roxo-claro);border:none;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:var(--sombra-forte);transition:transform .3s}
@@ -415,7 +406,7 @@ const areas = [
   { id:'marketing', label:'Marketing' }
 ];
 
-/* LIVROS — caminhos atualizados para fotos/livros/ */
+/* LIVROS — caminhos em fotos/livros/ */
 const livros = [
   { id:1, titulo:'Garoto em fúria', autor:'Murilo Bellim', genero:'Romance',
     capa:'fotos/livros/Garoto em fúria - murilo bellim.png',
@@ -430,18 +421,15 @@ const livros = [
     capa:'fotos/livros/forte como uma arvore - amanda Kviatkovski.jpg',
     link:'https://link.amazon/B038sX9km' },
   { id:5, titulo:'Poesias e xícaras de café (às vezes chá)', autor:'Amanda Kviatkovski', genero:'Poesia',
-    capa:'fotos/livros/poesias e xícaras de café às vezes  chá - amanda Kviatkovski.jpg',
-    capaFallback:'fotos/livros/poesias e xícaras de café às vezes chá - amanda Kviatkovski.jpg',
+    capa:'fotos/livros/poesias e xícaras de café às vezes chá - amanda Kviatkovski.jpg',
+    capaFallback:'fotos/livros/poesias e xícaras de café às vezes  chá - amanda Kviatkovski.jpg',
     link:'https://link.amazon/B00utetAj' }
 ];
 
-/* AUTORES — caminhos atualizados para fotos/autores/ */
+/* AUTORES — apenas Amanda e Murilo Bellim; demais removidos */
 const autores = [
   { id:1, nome:'Amanda Kviatkovski', bio:'Poeta e cronista — fundadora da Manuskrivo', foto:'fotos/autores/amanda kviatkovski.JPEG' },
-  { id:2, nome:'Murilo Bellim', bio:'Autor de "Garoto em fúria"', foto:'fotos/autores/autor2.jpg' },
-  { id:3, nome:'Juliana Silva', bio:'Fantasia e aventura', foto:'fotos/autores/autor3.jpg' },
-  { id:4, nome:'Lucas Costa', bio:'Suspense e mistério', foto:'fotos/autores/autor4.jpg' },
-  { id:5, nome:'Marina Alves', bio:'Crônicas do cotidiano', foto:'fotos/autores/autor5.jpg' }
+  { id:2, nome:'Murilo Bellim', bio:'Autor de "Garoto em fúria"', foto:'fotos/autores/murilo bellim.jpg', fotoFallback:'fotos/autores/murilo bellim.JPEG' }
 ];
 
 const posts = [
@@ -524,6 +512,21 @@ function renderBookCard(l){
         <span>${l.autor}</span>
       </div>
     </a>
+  `;
+}
+
+function renderAutorCard(a){
+  const onerr = a.fotoFallback
+    ? `this.onerror=function(){this.src='${a.fotoFallback}';this.onerror=function(){this.style.display='none';};};`
+    : `this.style.display='none';`;
+  return `
+    <article class="autor-frame">
+      <div class="autor-photo">
+        <img src="${a.foto}" alt="${a.nome}" onerror="${onerr}">
+        <span>${a.nome.split(' ').map(n=>n[0]).join('')}</span>
+      </div>
+      <h3>${a.nome}</h3><p>${a.bio}</p>
+    </article>
   `;
 }
 
@@ -616,15 +619,7 @@ function pageHome(){
         <a href="#/autores" class="btn btn-outline">Ver todos →</a>
       </div>
       <div class="autores-grid">
-        ${autores.map(a=>`
-          <article class="autor-frame">
-            <div class="autor-photo">
-              <img src="${a.foto}" alt="${a.nome}" onerror="this.style.display='none'">
-              <span>${a.nome.split(' ').map(n=>n[0]).join('')}</span>
-            </div>
-            <h3>${a.nome}</h3><p>${a.bio}</p>
-          </article>
-        `).join('')}
+        ${autores.map(renderAutorCard).join('')}
       </div>
     </div>
   </section>
@@ -698,12 +693,7 @@ function pageAutores(){
   return `
   <div class="page-header"><div class="container"><div class="eyebrow">Hall da fama</div><h1>Todos os autores</h1><p>Conheça quem confiou na Manuskrivo para publicar.</p></div></div>
   <section class="section"><div class="container"><div class="autores-grid">
-    ${autores.map(a=>`
-      <article class="autor-frame">
-        <div class="autor-photo"><img src="${a.foto}" alt="${a.nome}" onerror="this.style.display='none'"><span>${a.nome.split(' ').map(n=>n[0]).join('')}</span></div>
-        <h3>${a.nome}</h3><p>${a.bio}</p>
-      </article>
-    `).join('')}
+    ${autores.map(renderAutorCard).join('')}
   </div></div></section>
   `;
 }
