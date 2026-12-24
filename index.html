@@ -55,13 +55,14 @@ img{max-width:100%;display:block}
 .btn-ghost{background:var(--cinza);color:var(--roxo)}
 .btn-ghost:hover{background:var(--roxo);color:#fff}
 
+/* ================= NAVBAR COM LOGOTIPO ================= */
 .navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--borda)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:82px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:86px}
 .logo{display:flex;align-items:center;gap:10px}
-.logo img{height:46px;border-radius:var(--radius);object-fit:contain}
-.logo .logo-fallback{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--preto)}
+.logo img{height:64px;width:auto;object-fit:contain;border-radius:0}
+.logo .logo-fallback{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--preto);display:none}
 .logo .logo-fallback span{color:var(--roxo-neon)}
-.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links{display:flex;gap:26px;list-style:none}
 .nav-links a{font-size:.88rem;font-weight:500;position:relative;color:var(--preto)}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--verde);transition:.25s}
 .nav-links a:hover::after{width:100%}
@@ -93,12 +94,12 @@ img{max-width:100%;display:block}
 .capa{
   position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;
   background:var(--roxo-claro);
-  border:none; /* sem tracejado */
+  border:none;
   display:flex;align-items:center;justify-content:center;text-align:center;
   box-shadow:var(--sombra-forte);transition:transform .3s;
 }
 .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.capa span{display:none} /* esconde o texto de placeholder quando há imagem */
+.capa span{display:none}
 .capa-esq{transform:rotate(-6deg);margin-right:-14px}
 .capa-meio{z-index:2;background:#ead3f0}
 .capa-dir{transform:rotate(6deg);margin-left:-14px}
@@ -160,60 +161,31 @@ img{max-width:100%;display:block}
 .plano-card li{font-size:.75rem;color:var(--cinza-texto);position:relative;padding-left:14px}
 .plano-card li::before{content:"•";position:absolute;left:0;color:var(--roxo);font-weight:700}
 
-/* ================= LIVROS (CAPA INTEIRA, SEM MOLDURA, COM SOMBRA) ================= */
+/* ================= LIVROS ================= */
 .books-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
 .book-frame{
-  background:transparent;           /* sem moldura branca */
-  border:none;                      /* sem borda */
-  border-radius:var(--radius);
-  overflow:visible;
-  transition:transform .35s ease;
-  display:flex;flex-direction:column;align-items:center;
-  text-align:center;
-  cursor:pointer;
-  text-decoration:none;color:inherit;
+  background:transparent;border:none;border-radius:var(--radius);
+  overflow:visible;transition:transform .35s ease;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  cursor:pointer;text-decoration:none;color:inherit;
 }
 .book-frame:hover{transform:translateY(-8px)}
 .book-cover{
-  position:relative;
-  width:100%;
-  border-radius:8px;
-  overflow:hidden;
-  background:transparent;
-  display:flex;align-items:center;justify-content:center;
-  /* sem aspect-ratio fixo e sem corte: a imagem define a altura */
-  box-shadow:
-    0 18px 30px rgba(9,3,14,.22),
-    0 8px 14px rgba(9,3,14,.14),
-    0 2px 4px rgba(9,3,14,.1);
+  position:relative;width:100%;border-radius:8px;overflow:hidden;
+  background:transparent;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 18px 30px rgba(9,3,14,.22),0 8px 14px rgba(9,3,14,.14),0 2px 4px rgba(9,3,14,.1);
   transition:box-shadow .35s ease;
 }
 .book-frame:hover .book-cover{
-  box-shadow:
-    0 28px 44px rgba(9,3,14,.3),
-    0 12px 20px rgba(9,3,14,.18),
-    0 3px 6px rgba(9,3,14,.12);
+  box-shadow:0 28px 44px rgba(9,3,14,.3),0 12px 20px rgba(9,3,14,.18),0 3px 6px rgba(9,3,14,.12);
 }
-.book-cover img{
-  position:static;                  /* imagem no fluxo para manter proporção real */
-  width:100%;
-  height:auto;
-  object-fit:contain;               /* capa inteira, sem cortar */
-  display:block;
-  border-radius:8px;
-}
-.book-cover .spine{display:none}    /* sem lombada artificial */
-.book-cover > span{display:none}    /* sem texto sobreposto */
-
+.book-cover img{position:static;width:100%;height:auto;object-fit:contain;display:block;border-radius:8px}
+.book-cover .spine{display:none}
+.book-cover > span{display:none}
 .book-meta{padding:14px 6px 0}
 .book-meta h3{font-size:1.05rem;margin-bottom:2px;line-height:1.2}
 .book-meta span{font-size:.72rem;color:var(--roxo);font-weight:600}
-
-/* fallback quando a imagem não carrega (mostra bloco degradê) */
-.book-cover.is-empty{
-  aspect-ratio:3/4;
-  background:linear-gradient(135deg,var(--roxo),var(--preto));
-}
+.book-cover.is-empty{aspect-ratio:3/4;background:linear-gradient(135deg,var(--roxo),var(--preto))}
 
 .autores-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
 .autor-frame{border:1px solid var(--borda);border-radius:var(--radius);overflow:hidden;background:#fff;text-align:center;padding-bottom:18px;transition:.3s}
@@ -255,9 +227,12 @@ img{max-width:100%;display:block}
 .about-photo{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#f3e5f5,#d934f7);position:relative;z-index:2;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.3rem;text-align:center;padding:20px}
 .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
+/* ================= FOOTER COM LOGOTIPO ESCURO ================= */
 footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px solid var(--roxo)}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:44px}
-.footer-brand .logo-fallback{color:#fff}
+.footer-brand .logo img{height:56px;width:auto;object-fit:contain}
+.footer-brand .logo .logo-fallback{color:#fff;display:none}
+.footer-brand .logo .logo-fallback span{color:var(--roxo-neon)}
 .footer-brand p{color:rgba(255,255,255,.65);font-size:.85rem;max-width:280px;margin-top:12px}
 .footer-col h4{font-family:'Sora',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--verde);margin-bottom:16px;font-weight:700}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
@@ -319,6 +294,7 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .nav-links{display:none}
   .menu-mobile{display:block}
   .planos-grid{grid-template-columns:1fr}
+  .logo img{height:54px}
 }
 @media(max-width:640px){
   :root{--margem:8px}
@@ -332,6 +308,8 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .i1{left:4%}
   .i3{left:8%}
   .section{padding:64px 0}
+  .logo img{height:44px}
+  .footer-brand .logo img{height:44px}
 }
 </style>
 </head>
@@ -449,25 +427,24 @@ const kits = [
 ];
 
 /* ================= LIVROS PUBLICADOS =================
-   Para cada livro, adicione o link da Amazon no campo "link".
-   Ex.: link:'https://www.amazon.com.br/dp/XXXXXXXXX'
+   Troque 'COLOQUE_AQUI_O_LINK_DA_AMAZON' pelo link da Amazon de cada livro.
 ========================================================= */
 const livros = [
   { id:1, titulo:'Garoto em fúria', autor:'Murilo Bellim', genero:'Romance',
     capa:'fotos/Garoto em fúria - murilo bellim.png',
-    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' /* <-- LINK DA AMAZON DESTE LIVRO */ },
+    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' },
   { id:2, titulo:'A primavera é escura sem as suas cores', autor:'Amanda Kviatkovski', genero:'Poesia',
     capa:'fotos/a primavera é escura sem as suas cores - amanda Kviatkovski.jpg',
-    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' /* <-- LINK DA AMAZON DESTE LIVRO */ },
+    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' },
   { id:3, titulo:'Celeiro entre mundo', autor:'Amanda Kviatkovski', genero:'Crônicas',
     capa:'fotos/celeiro entre mundo - amanda Kviatkovski.jpg',
-    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' /* <-- LINK DA AMAZON DESTE LIVRO */ },
+    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' },
   { id:4, titulo:'Forte como uma árvore', autor:'Amanda Kviatkovski', genero:'Poesia',
     capa:'fotos/forte como uma arvore - amanda Kviatkovski.jpg',
-    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' /* <-- LINK DA AMAZON DESTE LIVRO */ },
+    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' },
   { id:5, titulo:'Poesias e xícaras de café (às vezes chá)', autor:'Amanda Kviatkovski', genero:'Poesia',
     capa:'fotos/poesias e xícaras de café às vezes chá - amanda Kviatkovski.jpg',
-    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' /* <-- LINK DA AMAZON DESTE LIVRO */ }
+    link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' }
 ];
 
 const autores = [
@@ -487,12 +464,14 @@ const posts = [
   { id:6, tag:'Mercado', titulo:'Publicar por conta própria vale a pena?', resumo:'Os prós e contras de cada caminho editorial.', capa:'post6.jpg', size:'' }
 ];
 
+/* NAVBAR: usa logotipo fundo branco */
 function renderNavbar(){
   document.getElementById('navbar').innerHTML = `
     <div class="container nav-inner">
-      <a href="#/" class="logo">
-        <img src="logo.png" alt="Manuskrivo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-        <span class="logo-fallback" style="display:none">Manus<span>krivo</span></span>
+      <a href="#/" class="logo" aria-label="Manuskrivo — página inicial">
+        <img src="fotos/logotipo fundo branco.png" alt="Manuskrivo"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+        <span class="logo-fallback">Manus<span>krivo</span></span>
       </a>
       <ul class="nav-links">
         <li><a href="#/servicos">Serviços</a></li>
@@ -508,14 +487,16 @@ function renderNavbar(){
   `;
 }
 
+/* FOOTER: usa logotipo fundo escuro */
 function renderFooter(){
   document.getElementById('footer').innerHTML = `
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#/" class="logo">
-            <img src="logo.png" alt="Manuskrivo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-            <span class="logo-fallback" style="display:none">Manus<span>krivo</span></span>
+          <a href="#/" class="logo" aria-label="Manuskrivo — página inicial">
+            <img src="fotos/logotipo fundo escuro.png" alt="Manuskrivo"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+            <span class="logo-fallback">Manus<span>krivo</span></span>
           </a>
           <p>Transformando histórias em livros inesquecíveis. Assessoria completa do manuscrito à publicação, com contrato e sem royalties.</p>
         </div>
@@ -528,7 +509,7 @@ function renderFooter(){
   `;
 }
 
-/* ================= CARD DE LIVRO REUTILIZÁVEL ================= */
+/* CARD DE LIVRO */
 function renderBookCard(l){
   return `
     <a class="book-frame" href="${l.link}" target="_blank" rel="noopener" aria-label="Comprar ${l.titulo} na Amazon">
@@ -543,7 +524,6 @@ function renderBookCard(l){
   `;
 }
 
-/* ================= HOME ================= */
 function pageHome(){
   return `
   <section class="hero-viva">
@@ -927,7 +907,7 @@ function fecharModal(){ overlay.classList.remove('active'); }
 overlay.addEventListener('click', e=>{ if(e.target===overlay) fecharModal(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') fecharModal(); });
 
-/* ================= MOSTRA A BARRA DE ROLAGEM SÓ AO ROLAR ================= */
+/* MOSTRA A BARRA DE ROLAGEM SÓ AO ROLAR */
 let scrollTimer;
 window.addEventListener('scroll', () => {
   document.documentElement.classList.add('scrolling');
