@@ -316,18 +316,11 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .mobile-only{display:block;width:100%}
   .mobile-only a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border:1.5px solid var(--preto);border-radius:var(--radius);font-weight:600;font-size:.85rem;margin:0 auto}
 
-  /* HERO mobile: centralizado, título -> capas -> botão */
+  /* HERO mobile */
   .hero-viva{padding:36px 0 48px}
-  .hero-viva-grid{
-    display:flex;flex-direction:column;align-items:center;
-    text-align:center;gap:22px;
-  }
+  .hero-viva-grid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
   .hero-viva-text{display:contents}
-  .hero-viva-text h1{
-    order:1;text-align:center;
-    font-size:clamp(1.9rem,7.6vw,2.5rem);
-    margin-bottom:0;
-  }
+  .hero-viva-text h1{order:1;text-align:center;font-size:clamp(1.9rem,7.6vw,2.5rem);margin-bottom:0}
   .hero-viva-books{order:2;max-width:320px;width:100%;margin-top:0}
   .hero-viva-text .btn-primary{order:3}
   .btn{padding:12px 20px;font-size:.85rem}
@@ -344,16 +337,31 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .f6{bottom:0;right:0}
 
   .section{padding:44px 0}
-  .section-head{margin-bottom:24px}
-  .section-head h2{font-size:1.55rem}
-  .section-head p{font-size:.88rem}
+
+  /* TAGS E TÍTULOS CENTRALIZADOS NO MOBILE (somente cabeçalhos de seção) */
+  .section-head{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:8px;
+    margin-bottom:24px;
+  }
+  .section-head > div{width:100%;text-align:center}
+  .section-head .eyebrow{text-align:center}
+  .section-head h2{font-size:1.55rem;text-align:center}
+  .section-head p{font-size:.88rem;text-align:center;margin:0 auto}
+
+  .page-header{text-align:center}
+  .page-header .eyebrow{text-align:center}
+  .page-header h1{text-align:center}
+  .page-header p{text-align:center;margin:0 auto}
 
   /* Botões "ver todos" no mobile: embaixo */
   .section-head > .btn{display:none}
   .center-cta-mobile{display:block;text-align:center;margin-top:22px}
 
-  /* FILTROS mobile */
-  .filtros{margin-bottom:20px}
+  /* FILTROS mobile centralizados */
+  .filtros{margin-bottom:20px;justify-content:center}
   .filtros-desktop{display:none}
   .filtro-mobile-wrap{display:inline-flex}
 
@@ -387,11 +395,12 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .autor-frame h3{font-size:.9rem}
   .autor-frame p{font-size:.68rem}
 
-  /* SOBRE mobile: tudo centralizado e foto maior */
+  /* SOBRE mobile */
   .about-grid{display:block}
   .about-logo{display:none}
   .about-frame{display:none}
   .about-text{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .about-text .eyebrow{text-align:center}
   .about-text h2{font-size:1.6rem;text-align:center}
   .about-text p{font-size:.9rem;text-align:center}
   .about-photo-mobile{
@@ -402,11 +411,9 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .about-photo-mobile img{width:100%;height:100%;object-fit:cover}
   .about-text .btn-primary{margin-left:auto;margin-right:auto}
 
-  /* BLOG mobile: sem tags e só 3 posts na home */
+  /* BLOG mobile */
   .bento-tag{display:none}
   #blog .bento .bento-item:nth-child(n+4){display:none}
-
-  /* BENTO mobile */
   .bento{grid-template-columns:1fr;grid-auto-rows:150px}
   .bento-item.big,.bento-item.wide,.bento-item.tall{grid-column:span 1;grid-row:span 1}
 
@@ -539,7 +546,6 @@ const areas = [
   { id:'marketing', label:'Marketing' }
 ];
 
-/* LIVROS */
 const livros = [
   { id:1, titulo:'Garoto em fúria', autor:'Murilo Bellim', genero:'Romance',
     capa:'fotos/livros/Garoto em fúria - murilo bellim.png',
@@ -560,7 +566,6 @@ const livros = [
     link:'https://link.amazon/B00utetAj' }
 ];
 
-/* AUTORES */
 const autores = [
   { id:1, nome:'Amanda Kviatkovski', bio:'Autora de "Poesias e xícaras de café" e outras 15 obras', foto:'fotos/autores/amanda kviatkovski.JPEG' },
   { id:2, nome:'Murilo Bellim', bio:'Autor de "Garoto em fúria"', foto:'fotos/autores/murilo bellim.png', fotoFallback:'fotos/autores/murilo bellim.JPEG' }
