@@ -24,9 +24,19 @@
   --sombra:0 18px 40px rgba(9,3,14,.08);
   --sombra-forte:0 24px 60px rgba(86,5,110,.18);
   --margem:24px;
+  --font-titulo:'Montserrat',sans-serif;
 }
 
-/* ================= BARRA DE ROLAGEM MINIMALISTA ================= */
+/* Se você subir a fonte "Morta" no GitHub (ex.: fotos/Morta.woff2), descomente:
+@font-face{
+  font-family:'Morta';
+  src:url('fotos/Morta.woff2') format('woff2');
+  font-weight:700;
+}
+E troque --font-titulo para: 'Morta','Montserrat',sans-serif;
+*/
+
+/* BARRA DE ROLAGEM MINIMALISTA (SÓ AO ROLAR) */
 html{scrollbar-width:thin;scrollbar-color:transparent transparent;scroll-behavior:smooth}
 html.scrolling{scrollbar-color:rgba(86,5,110,.35) transparent}
 ::-webkit-scrollbar{width:8px;height:8px;background:transparent}
@@ -39,7 +49,7 @@ html.scrolling ::-webkit-scrollbar-thumb{background:rgba(86,5,110,.35);backgroun
 
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--branco);color:var(--preto);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,h4,.serif{font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:-.015em;line-height:1.12}
+h1,h2,h3,h4,.serif{font-family:var(--font-titulo);font-weight:700;letter-spacing:-.015em;line-height:1.12}
 a{text-decoration:none;color:inherit;transition:.25s}
 img{max-width:100%;display:block}
 .container{max-width:1240px;margin:0 auto;padding-left:var(--margem);padding-right:var(--margem)}
@@ -55,28 +65,28 @@ img{max-width:100%;display:block}
 .btn-ghost{background:var(--cinza);color:var(--roxo)}
 .btn-ghost:hover{background:var(--roxo);color:#fff}
 
-/* ================= NAVBAR ================= */
+/* NAVBAR */
 .navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--borda)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
 .logo{display:flex;align-items:center;gap:10px}
-.logo img{height:46px;width:auto;object-fit:contain;border-radius:0}
-.logo .logo-fallback{font-family:'Montserrat',sans-serif;font-size:1.4rem;font-weight:800;color:var(--preto);display:none}
+.logo img{height:44px;width:auto;object-fit:contain;border-radius:0}
+.logo .logo-fallback{font-family:var(--font-titulo);font-size:1.4rem;font-weight:800;color:var(--preto);display:none}
 .logo .logo-fallback span{color:var(--roxo-neon)}
-.nav-links{display:flex;gap:26px;list-style:none}
-.nav-links a{font-size:.88rem;font-weight:500;position:relative;color:var(--preto)}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-size:.86rem;font-weight:500;position:relative;color:var(--preto)}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--verde);transition:.25s}
 .nav-links a:hover::after{width:100%}
 .nav-links a:hover{color:var(--roxo)}
-.nav-cta{padding:11px 20px;border:1.5px solid var(--preto);border-radius:var(--radius);font-weight:600;font-size:.85rem;display:inline-flex;gap:8px;align-items:center}
+.nav-cta{padding:11px 20px;border:1.5px solid var(--preto);border-radius:var(--radius);font-weight:600;font-size:.84rem;display:inline-flex;gap:8px;align-items:center}
 .nav-cta:hover{background:var(--roxo);border-color:var(--roxo);color:#fff}
 .menu-mobile{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--roxo)}
 
-/* ================= HERO ================= */
+/* HERO */
 .hero-viva{background:var(--branco);padding:64px 0 88px;position:relative;overflow:hidden}
 .hero-viva::before{content:"";position:absolute;right:-180px;top:-140px;width:640px;height:640px;background:radial-gradient(circle,var(--roxo-neon) 0%,transparent 68%);opacity:.10;border-radius:50%;pointer-events:none}
 .hero-viva::after{content:"";position:absolute;left:-120px;bottom:-160px;width:420px;height:420px;background:radial-gradient(circle,var(--verde) 0%,transparent 70%);opacity:.22;border-radius:50%;pointer-events:none}
 .hero-viva-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:2}
-.hero-viva-text h1{font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(2.1rem,4.4vw,3.8rem);line-height:1.08;letter-spacing:-.03em;color:var(--preto);margin-bottom:26px}
+.hero-viva-text h1{font-family:var(--font-titulo);font-weight:700;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.1;letter-spacing:-.03em;color:var(--preto);margin-bottom:26px}
 .highlight-box{position:relative;background:var(--verde);color:var(--preto);padding:2px 10px 4px;border-radius:4px;display:inline-block;line-height:1.05}
 .highlight-box::before,.highlight-box::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--roxo)}
 .highlight-box::before{left:-4px;top:-5px}
@@ -85,13 +95,13 @@ img{max-width:100%;display:block}
 @keyframes pisca{50%{opacity:0}}
 
 .hero-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.pill{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:500;color:var(--cinza-texto);background:var(--cinza);border:1px solid var(--borda);padding:8px 14px;border-radius:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:500;color:var(--cinza-texto);background:var(--cinza);border:1px solid var(--borda);padding:8px 13px;border-radius:8px}
 .pill svg{width:14px;height:14px;color:var(--roxo)}
 
-/* ================= BANNER: 3 CAPAS + 6 ÍCONES ================= */
+/* BANNER: 3 CAPAS + 6 ÍCONES (proporção real 13.97x21.59) */
 .hero-viva-books{min-width:0;width:100%;max-width:540px;justify-self:center}
-.capas{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;padding:24px 0}
-.capa{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--roxo-claro);border:none;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:var(--sombra-forte);transition:transform .3s}
+.capas{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:center;padding:24px 0}
+.capa{position:relative;aspect-ratio:13.97 / 21.59;border-radius:8px;overflow:hidden;background:var(--roxo-claro);border:none;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:var(--sombra-forte);transition:transform .3s}
 .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .capa-esq{transform:rotate(-6deg);margin-right:-14px}
 .capa-meio{z-index:2;background:#ead3f0}
@@ -103,24 +113,23 @@ img{max-width:100%;display:block}
 .capas-area{position:relative;padding:48px 56px}
 .flutua{position:absolute;z-index:3;width:48px;height:48px;border-radius:50%;background:var(--branco);border:1px solid var(--borda);display:flex;align-items:center;justify-content:center;color:var(--roxo);box-shadow:var(--sombra-forte);animation:flutuar 5s ease-in-out infinite}
 .flutua svg{width:22px;height:22px}
-/* 6 ícones: 3 à esquerda (topo, meio, base) e 3 à direita (topo, meio, base) */
-.f1{top:6%;left:2%;animation-delay:0s}
-.f2{top:42%;left:-2%;animation-delay:1.2s}
-.f3{bottom:6%;left:4%;animation-delay:2.4s}
-.f4{top:10%;right:0%;animation-delay:.6s}
-.f5{top:44%;right:6%;animation-delay:1.8s}
-.f6{bottom:4%;right:2%;animation-delay:3s}
+.f1{top:4%;left:0%;animation-delay:0s}
+.f2{top:44%;left:-4%;animation-delay:1.2s}
+.f3{bottom:4%;left:2%;animation-delay:2.4s}
+.f4{top:6%;right:-2%;animation-delay:.6s}
+.f5{top:48%;right:4%;animation-delay:1.8s}
+.f6{bottom:2%;right:0%;animation-delay:3s}
 @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.flutua{animation:none}}
 
-/* ================= SEÇÕES ================= */
+/* SEÇÕES */
 .section{padding:96px 0}
 .section.dark{background:var(--preto);color:#fff}
 .section.dark .eyebrow{color:var(--verde)}
 .section.dark h2{color:#fff}
 .section.soft{background:var(--cinza)}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
-.section-head h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.08;font-family:'Montserrat',sans-serif;font-weight:700}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.1;font-family:var(--font-titulo);font-weight:700}
 .section-head p{color:var(--cinza-texto);max-width:460px;font-size:.95rem}
 .section.dark .section-head p{color:rgba(255,255,255,.7)}
 .eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--roxo);margin-bottom:16px;font-family:'DM Sans',sans-serif}
@@ -131,19 +140,19 @@ img{max-width:100%;display:block}
 .filtro-btn:hover{border-color:var(--roxo);color:var(--roxo)}
 .filtro-btn.active{background:var(--preto);color:#fff;border-color:var(--preto)}
 
-/* SERVIÇOS EM 3 COLUNAS */
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.service-card{background:#fff;border:1px solid var(--borda);border-radius:var(--radius);padding:30px 26px;cursor:pointer;transition:.3s;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;text-align:left;font-family:'DM Sans',sans-serif}
+/* SERVIÇOS EM 4 COLUNAS */
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.service-card{background:#fff;border:1px solid var(--borda);border-radius:var(--radius);padding:24px 20px;cursor:pointer;transition:.3s;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;text-align:left;font-family:'DM Sans',sans-serif}
 .service-card::after{content:"";position:absolute;inset:0;border-radius:var(--radius);border:2px solid transparent;transition:.3s;pointer-events:none}
 .service-card:hover{transform:translateY(-5px);box-shadow:var(--sombra-forte)}
 .service-card:hover::after{border-color:var(--roxo-neon)}
-.service-icon{width:58px;height:58px;border-radius:var(--radius);background:var(--cinza);display:flex;align-items:center;justify-content:center;color:var(--roxo)}
-.service-icon svg{width:30px;height:30px}
-.service-card h3{font-family:'Montserrat',sans-serif;font-size:1.15rem;font-weight:700;line-height:1.25}
-.service-card p{font-size:.85rem;color:var(--cinza-texto);flex-grow:1}
-.service-tag{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--roxo);background:rgba(86,5,110,.08);padding:5px 10px;border-radius:var(--radius);align-self:flex-start}
-.service-more{font-size:.8rem;font-weight:700;color:var(--roxo);display:inline-flex;align-items:center;gap:6px;margin-top:4px}
-.service-more svg{width:16px;height:16px}
+.service-icon{width:48px;height:48px;border-radius:var(--radius);background:var(--cinza);display:flex;align-items:center;justify-content:center;color:var(--roxo)}
+.service-icon svg{width:24px;height:24px}
+.service-card h3{font-family:var(--font-titulo);font-size:1.02rem;font-weight:700;line-height:1.25}
+.service-card p{font-size:.8rem;color:var(--cinza-texto);flex-grow:1}
+.service-tag{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--roxo);background:rgba(86,5,110,.08);padding:4px 8px;border-radius:var(--radius);align-self:flex-start}
+.service-more{font-size:.76rem;font-weight:700;color:var(--roxo);display:inline-flex;align-items:center;gap:6px;margin-top:2px}
+.service-more svg{width:15px;height:15px}
 
 .diff-modal{background:var(--roxo-escuro);color:#fff;border-radius:var(--radius);padding:18px 20px;margin:16px 0;font-size:.85rem;line-height:1.5;border-left:3px solid var(--verde)}
 .diff-modal strong{display:block;color:var(--verde);font-family:'DM Sans',sans-serif;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
@@ -159,10 +168,10 @@ img{max-width:100%;display:block}
 .plano-card li{font-size:.75rem;color:var(--cinza-texto);position:relative;padding-left:14px}
 .plano-card li::before{content:"•";position:absolute;left:0;color:var(--roxo);font-weight:700}
 
-/* ================= LIVROS: TODOS DO MESMO TAMANHO, SEM BORDA ================= */
-.books-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+/* LIVROS: PROPORÇÃO REAL 13,97 x 21,59 cm, SEM BORDAS/MOLDURAS */
+.books-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
 .book-frame{
-  background:transparent;border:none;border-radius:var(--radius);
+  background:transparent;border:none;border-radius:0;
   overflow:visible;transition:transform .35s ease;
   display:flex;flex-direction:column;align-items:center;text-align:center;
   cursor:pointer;text-decoration:none;color:inherit;
@@ -170,56 +179,60 @@ img{max-width:100%;display:block}
 .book-frame:hover{transform:translateY(-8px)}
 .book-cover{
   position:relative;width:100%;
-  aspect-ratio:3/4;                /* todas iguais */
-  border-radius:8px;overflow:hidden;
-  background:transparent;          /* sem moldura */
+  aspect-ratio:13.97 / 21.59;
+  border-radius:4px;overflow:hidden;
+  background:transparent;
+  border:none;
   display:block;
-  box-shadow:0 18px 30px rgba(9,3,14,.22),0 8px 14px rgba(9,3,14,.14),0 2px 4px rgba(9,3,14,.1);
+  box-shadow:0 16px 28px rgba(9,3,14,.22),0 8px 14px rgba(9,3,14,.14),0 2px 4px rgba(9,3,14,.1);
   transition:box-shadow .35s ease;
 }
 .book-frame:hover .book-cover{
-  box-shadow:0 28px 44px rgba(9,3,14,.3),0 12px 20px rgba(9,3,14,.18),0 3px 6px rgba(9,3,14,.12);
+  box-shadow:0 26px 42px rgba(9,3,14,.3),0 12px 20px rgba(9,3,14,.18),0 3px 6px rgba(9,3,14,.12);
 }
 .book-cover img{
   width:100%;height:100%;
-  object-fit:cover;                /* preenche o espaço, cortando o que precisar */
+  object-fit:cover;
   display:block;
-  border-radius:8px;
+  border-radius:4px;
+  border:none;
 }
 .book-meta{padding:14px 6px 0}
-.book-meta h3{font-size:.98rem;margin-bottom:2px;line-height:1.25;font-family:'Montserrat',sans-serif;font-weight:600}
+.book-meta h3{font-size:.95rem;margin-bottom:2px;line-height:1.25;font-family:var(--font-titulo);font-weight:600}
 .book-meta span{font-size:.72rem;color:var(--roxo);font-weight:600}
 
 .autores-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
 .autor-frame{border:1px solid var(--borda);border-radius:var(--radius);overflow:hidden;background:#fff;text-align:center;padding-bottom:18px;transition:.3s}
 .autor-frame:hover{transform:translateY(-5px);box-shadow:var(--sombra)}
-.autor-photo{aspect-ratio:1/1;background:linear-gradient(135deg,#e9d5ee,var(--roxo-neon));display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.autor-photo{aspect-ratio:1/1;background:linear-gradient(135deg,#e9d5ee,var(--roxo-neon));display:flex;align-items:center;justify-content:center;font-family:var(--font-titulo);font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
 .autor-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.autor-frame h3{font-size:1.02rem;margin-bottom:2px;padding:0 12px;font-family:'Montserrat',sans-serif;font-weight:600}
+.autor-frame h3{font-size:1rem;margin-bottom:2px;padding:0 12px;font-family:var(--font-titulo);font-weight:600}
 .autor-frame p{font-size:.74rem;color:var(--cinza-texto);padding:0 12px}
 
-/* KITS OCULTOS */
 #kits{display:none}
 
 .pilares-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .pilar{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:28px;background:rgba(255,255,255,.04);display:flex;gap:18px;align-items:flex-start}
 .pilar .pilar-icon{width:48px;height:48px;border-radius:var(--radius);background:var(--verde);color:var(--preto);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .pilar .pilar-icon svg{width:24px;height:24px}
-.pilar h4{font-family:'Montserrat',sans-serif;font-size:.95rem;margin-bottom:6px;color:#fff;font-weight:700}
+.pilar h4{font-family:var(--font-titulo);font-size:.92rem;margin-bottom:6px;color:#fff;font-weight:700}
 .pilar p{font-size:.84rem;color:rgba(255,255,255,.72)}
 
+/* QUEM SOMOS / SOBRE */
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.about-text h2{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.1;margin-bottom:20px;font-family:'Montserrat',sans-serif;font-weight:700}
+.about-logo{margin-bottom:16px}
+.about-logo img{height:40px;width:auto;object-fit:contain}
+.about-text h2{font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.12;margin-bottom:20px;font-family:var(--font-titulo);font-weight:700}
 .about-text p{color:var(--cinza-texto);margin-bottom:16px;font-size:.95rem}
 .about-frame{border:1px solid var(--borda);border-radius:var(--radius);padding:18px;background:#fff;position:relative;box-shadow:var(--sombra)}
 .about-frame .shelf-bg{position:absolute;inset:0;border-radius:var(--radius);background-image:repeating-linear-gradient(0deg,transparent 0 64px,rgba(86,5,110,.08) 64px 66px);pointer-events:none}
-.about-photo{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#f3e5f5,var(--roxo-neon));position:relative;z-index:2;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Montserrat',sans-serif;font-size:1.1rem;text-align:center;padding:20px}
+.about-photo{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#f3e5f5,var(--roxo-neon));position:relative;z-index:2;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-titulo);font-size:1.1rem;text-align:center;padding:20px}
 .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* ================= FOOTER ================= */
+/* FOOTER */
 footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px solid var(--roxo)}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:44px}
-.footer-brand .logo img{height:40px;width:auto;object-fit:contain}
+.footer-brand .logo img{height:38px;width:auto;object-fit:contain}
 .footer-brand .logo .logo-fallback{color:#fff;display:none}
 .footer-brand .logo .logo-fallback span{color:var(--roxo-neon)}
 .footer-brand p{color:rgba(255,255,255,.65);font-size:.85rem;max-width:280px;margin-top:12px}
@@ -236,7 +249,7 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
 .modal-close{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:var(--radius);border:none;background:var(--cinza);cursor:pointer;font-size:1.2rem;color:var(--preto);display:flex;align-items:center;justify-content:center}
 .modal-close:hover{background:var(--roxo);color:#fff}
 .modal .modal-tag{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--roxo);margin-bottom:10px;display:inline-block;background:rgba(86,5,110,.08);padding:6px 12px;border-radius:var(--radius)}
-.modal h2{font-size:1.6rem;margin-bottom:14px;line-height:1.15;font-family:'Montserrat',sans-serif}
+.modal h2{font-size:1.5rem;margin-bottom:14px;line-height:1.15;font-family:var(--font-titulo)}
 .modal p{color:var(--cinza-texto);font-size:.9rem;margin-bottom:14px}
 .modal .lista-servico{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:8px}
 .modal .lista-servico li{position:relative;padding-left:22px;font-size:.85rem;color:var(--cinza-texto)}
@@ -252,7 +265,7 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
 .bento-item.wide{grid-column:span 2}
 .bento-item.tall{grid-row:span 2}
 .bento-item .bento-tag{position:absolute;top:18px;left:18px;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--roxo);background:#fff;padding:5px 10px;border-radius:var(--radius);z-index:3}
-.bento-item h3{font-size:1.1rem;line-height:1.2;position:relative;z-index:2;font-family:'Montserrat',sans-serif;font-weight:700}
+.bento-item h3{font-size:1.05rem;line-height:1.2;position:relative;z-index:2;font-family:var(--font-titulo);font-weight:700}
 .bento-item p{font-size:.76rem;color:var(--cinza-texto);position:relative;z-index:2;margin-top:4px}
 .bento-item .bento-cover{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,var(--roxo),var(--preto));opacity:.9}
 .bento-item .bento-cover img{width:100%;height:100%;object-fit:cover}
@@ -260,16 +273,19 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
 .bento-item.has-cover h3,.bento-item.has-cover p{color:#fff}
 
 .page-header{padding:64px 0 40px;border-bottom:1px solid var(--borda)}
-.page-header h1{font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.05;margin-bottom:12px;font-family:'Montserrat',sans-serif;font-weight:700}
-.page-header p{color:var(--cinza-texto);max-width:560px;font-size:.95rem}
+.page-header h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.1;margin-bottom:12px;font-family:var(--font-titulo);font-weight:700}
+.page-header p{color:var(--cinza-texto);max-width:600px;font-size:.95rem}
 
 .legal{max-width:820px;margin:0 auto;padding:64px 0 96px}
-.legal h2{font-size:1.5rem;margin:36px 0 12px;font-family:'Montserrat',sans-serif}
+.legal h2{font-size:1.4rem;margin:36px 0 12px;font-family:var(--font-titulo)}
 .legal h2:first-child{margin-top:0}
 .legal p,.legal li{font-size:.9rem;color:var(--cinza-texto);margin-bottom:12px}
 .legal ul{padding-left:22px;margin-bottom:16px}
 .legal strong{color:var(--preto)}
 
+@media(max-width:1100px){
+  .services-grid{grid-template-columns:repeat(3,1fr)}
+}
 @media(max-width:1024px){
   :root{--margem:14px}
   .hero-viva-grid{grid-template-columns:1fr}
@@ -399,22 +415,7 @@ const areas = [
   { id:'marketing', label:'Marketing' }
 ];
 
-const kits = [
-  { id:'miolo', titulo:'Miolo Pronto para Livro', tag:'Template',
-    resumo:'Template editável e guia completo para formatar o miolo do seu livro sem erros.',
-    detalhe:'Um material pensado para quem quer fazer o próprio miolo com qualidade profissional. Inclui template editável, guia passo a passo e uma amostra real de página diagramada para você visualizar o resultado.',
-    amostra:'Página com margens 3x2 cm, fonte serifada 11pt, entrelinha 1,3, abertura de capítulo e numeração externa.',
-    link:'[LINK_KIWIFY_MIOLO]',
-    icone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>' },
-  { id:'checklist', titulo:'Checklist de Publicação', tag:'Guia',
-    resumo:'O passo a passo definitivo para não esquecer nenhuma etapa antes de publicar.',
-    detalhe:'Um guia prático com todas as etapas de publicação, do registro do ISBN à configuração na Amazon, para você não esquecer nenhum detalhe.',
-    amostra:'Lista de verificação com 32 itens, incluindo ISBN, ficha catalográfica, capa em 300dpi, descrição e palavras-chave.',
-    link:'[LINK_KIWIFY_CHECKLIST]',
-    icone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' }
-];
-
-/* LIVROS — corrigido .jpeg na poesias e xícaras */
+/* LIVROS — caminho exato do livro 5 com fallback */
 const livros = [
   { id:1, titulo:'Garoto em fúria', autor:'Murilo Bellim', genero:'Romance',
     capa:'fotos/Garoto em fúria - murilo bellim.png',
@@ -429,7 +430,8 @@ const livros = [
     capa:'fotos/forte como uma arvore - amanda Kviatkovski.jpg',
     link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' },
   { id:5, titulo:'Poesias e xícaras de café (às vezes chá)', autor:'Amanda Kviatkovski', genero:'Poesia',
-    capa:'fotos/poesias e xícaras de café às vezes chá - amanda Kviatkovski.jpeg',
+    capa:'fotos/poesias e xícaras de café às vezes  chá - amanda Kviatkovski.jpg',
+    capaFallback:'fotos/poesias e xícaras de café às vezes chá - amanda Kviatkovski.jpg',
     link:'COLOQUE_AQUI_O_LINK_DA_AMAZON' }
 ];
 
@@ -459,11 +461,12 @@ function renderNavbar(){
         <span class="logo-fallback">Manus<span>krivo</span></span>
       </a>
       <ul class="nav-links">
-        <li><a href="#/servicos">Serviços</a></li>
-        <li><a href="#/livros">Livros</a></li>
-        <li><a href="#/autores">Autores</a></li>
-        <li><a href="#/noticias">Notícias</a></li>
-        <li><a href="#/contato">Contato</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#livros">Livros</a></li>
+        <li><a href="#autores">Autores</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#blog">Notícias</a></li>
+        <li><a href="#contato">Contato</a></li>
       </ul>
       <a href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento." target="_blank" class="nav-cta">Orçamento →</a>
       <button class="menu-mobile" aria-label="Menu">☰</button>
@@ -473,7 +476,7 @@ function renderNavbar(){
 
 function renderFooter(){
   document.getElementById('footer').innerHTML = `
-    <div class="container">
+    <div class="container" id="contato">
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#/" class="logo" aria-label="Manuskrivo — página inicial">
@@ -483,9 +486,23 @@ function renderFooter(){
           </a>
           <p>Transformando histórias em livros inesquecíveis. Assessoria completa do manuscrito à publicação, com contrato e sem royalties.</p>
         </div>
-        <div class="footer-col"><h4>Navegação</h4><ul><li><a href="#/servicos">Serviços</a></li><li><a href="#/livros">Livros</a></li><li><a href="#/autores">Autores</a></li><li><a href="#/noticias">Notícias</a></li></ul></div>
-        <div class="footer-col"><h4>Serviços</h4><ul><li><a href="#/servicos">Avaliação de Enredo</a></li><li><a href="#/servicos">Edição de Texto</a></li><li><a href="#/servicos">Revisão Gramatical</a></li><li><a href="#/servicos">Publicação</a></li></ul></div>
-        <div class="footer-col"><h4>Contato</h4><ul><li><a href="https://wa.me/${WPP}" target="_blank">WhatsApp: +55 47 98893-5676</a></li><li><a href="#/privacidade">Política de Privacidade</a></li></ul></div>
+        <div class="footer-col"><h4>Navegação</h4><ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#livros">Livros</a></li>
+          <li><a href="#autores">Autores</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#blog">Notícias</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Serviços</h4><ul>
+          <li><a href="#servicos">Avaliação de Enredo</a></li>
+          <li><a href="#servicos">Edição de Texto</a></li>
+          <li><a href="#servicos">Revisão Gramatical</a></li>
+          <li><a href="#servicos">Publicação</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Contato</h4><ul>
+          <li><a href="https://wa.me/${WPP}" target="_blank">WhatsApp: +55 47 98893-5676</a></li>
+          <li><a href="#/privacidade">Política de Privacidade</a></li>
+        </ul></div>
       </div>
       <div class="footer-bottom"><span>© 2025 Manuskrivo. Todos os direitos reservados.</span><span>Feito com ♥ para autores independentes</span></div>
     </div>
@@ -493,10 +510,13 @@ function renderFooter(){
 }
 
 function renderBookCard(l){
+  const onerr = l.capaFallback
+    ? `this.onerror=function(){this.parentElement.classList.add('is-empty');this.style.display='none';};this.src='${l.capaFallback}';`
+    : `this.parentElement.classList.add('is-empty');this.style.display='none';`;
   return `
     <a class="book-frame" href="${l.link}" target="_blank" rel="noopener" aria-label="Comprar ${l.titulo} na Amazon">
       <div class="book-cover">
-        <img src="${l.capa}" alt="Capa de ${l.titulo}" onerror="this.parentElement.classList.add('is-empty'); this.style.display='none';">
+        <img src="${l.capa}" alt="Capa de ${l.titulo}" onerror="${onerr}">
       </div>
       <div class="book-meta">
         <h3>${l.titulo}</h3>
@@ -526,7 +546,6 @@ function pageHome(){
 
       <div class="hero-viva-books">
         <div class="capas-area">
-          <!-- 6 ícones dos serviços -->
           <span class="flutua f1" title="Edição de texto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
           <span class="flutua f2" title="Diagramação" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
           <span class="flutua f3" title="Avaliação do enredo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></span>
@@ -577,7 +596,7 @@ function pageHome(){
     </div>
   </section>
 
-  <section class="section soft">
+  <section class="section soft" id="livros">
     <div class="container">
       <div class="section-head">
         <div><div class="eyebrow">Biblioteca</div><h2>Livros que ajudamos a publicar</h2></div>
@@ -609,36 +628,15 @@ function pageHome(){
     </div>
   </section>
 
-  <!-- KITS OCULTOS -->
-  <section class="section" id="kits" style="display:none">
-    <div class="container">
-      <div class="kits-wrap">
-        <div>
-          <div class="eyebrow" style="color:var(--verde)">Materiais prontos</div>
-          <h2>Gosta de fazer por conta própria?</h2>
-          <p>Acesse os materiais e guias feitos pela nossa equipe para te ajudar a publicar seu livro no seu ritmo. Clique em cada kit para ver detalhes e amostra.</p>
-          <a href="#/kits" class="btn btn-verde">Ver todos os kits</a>
-        </div>
-        <div class="kits-grid">
-          ${kits.map(k=>`
-            <button class="kit-card" data-id="${k.id}" type="button">
-              <div class="kit-icon">${k.icone}</div>
-              <h3>${k.titulo}</h3>
-              <p>${k.resumo}</p>
-              <span class="kit-more">Ver detalhes e amostra →</span>
-            </button>
-          `).join('')}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section soft">
+  <section class="section soft" id="sobre">
     <div class="container about-grid">
       <div class="about-text">
-        <div class="eyebrow">Quem somos</div>
+        <div class="about-logo">
+          <img src="fotos/logotipo fundo branco.png" alt="Manuskrivo" onerror="this.style.display='none'">
+        </div>
+        <div class="eyebrow">Sobre</div>
         <h2>A editora que nasceu de uma prateleira inteira</h2>
-        <p>A Manuskrivo nasceu da paixão de Amanda por livros — e da certeza de que nenhuma história boa deveria ficar guardada numa gaveta. Aos 24 anos, com 16 obras publicadas, ela resolveu abrir as portas para outros autores que sonham em ver o próprio livro nas mãos dos leitores.</p>
+        <p>A Manuskrivo é uma editora independente fundada por Amanda Kviatkovski. Nasceu da paixão dela por livros — e da certeza de que nenhuma história boa deveria ficar guardada numa gaveta. Aos 24 anos, com 16 obras publicadas, ela resolveu abrir as portas para outros autores que sonham em ver o próprio livro nas mãos dos leitores.</p>
         <p>Hoje, a Manuskrivo reúne cuidado editorial, design e estratégia de publicação em um só lugar, com contrato que protege o manuscrito, sem royalties e com os direitos autorais sempre nas mãos de quem escreveu.</p>
         <a href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20agendar%20uma%20reuni%C3%A3o." target="_blank" class="btn btn-primary">Agende sua reunião e vamos publicar →</a>
       </div>
@@ -681,7 +679,7 @@ function renderBentoItem(p){
 
 function pageServicos(){
   return `
-  <div class="page-header"><div class="container"><div class="eyebrow">Serviços</div><h1>Do manuscrito ao leitor</h1><p>Escolha uma área para filtrar e clique em cada serviço para ver os detalhes completos.</p></div></div>
+  <div class="page-header"><div class="container"><div class="eyebrow">Serviços</div><h1>Serviços editoriais</h1><p>Do original à publicação: veja o que fazemos pelo seu livro e clique em cada serviço para conhecer os detalhes.</p></div></div>
   <section class="section"><div class="container"><div class="filtros" id="filtrosServicos"></div><div class="services-grid" id="gridServicos"></div></div></section>
   `;
 }
@@ -703,22 +701,6 @@ function pageAutores(){
       <article class="autor-frame">
         <div class="autor-photo"><img src="${a.foto}" alt="${a.nome}" onerror="this.style.display='none'"><span>${a.nome.split(' ').map(n=>n[0]).join('')}</span></div>
         <h3>${a.nome}</h3><p>${a.bio}</p>
-      </article>
-    `).join('')}
-  </div></div></section>
-  `;
-}
-
-function pageKits(){
-  return `
-  <div class="page-header"><div class="container"><div class="eyebrow">Materiais prontos</div><h1>Kits e guias</h1><p>Materiais digitais para você publicar no seu ritmo.</p></div></div>
-  <section class="section"><div class="container"><div class="services-grid">
-    ${kits.map(k=>`
-      <article class="service-card" onclick="abrirModalKit('${k.id}')">
-        <span class="service-tag">${k.tag}</span>
-        <div class="service-icon" style="background:rgba(86,5,110,.08)">${k.icone}</div>
-        <h3>${k.titulo}</h3><p>${k.resumo}</p>
-        <span class="service-more">Ver detalhes e amostra →</span>
       </article>
     `).join('')}
   </div></div></section>
@@ -781,18 +763,46 @@ function pagePrivacidade(){
   `;
 }
 
-const routes = { '': pageHome, 'servicos': pageServicos, 'livros': pageLivros, 'autores': pageAutores, 'kits': pageKits, 'noticias': pageNoticias, 'contato': pageContato, 'privacidade': pagePrivacidade };
+const routes = { '': pageHome, 'servicos': pageServicos, 'livros': pageLivros, 'autores': pageAutores, 'noticias': pageNoticias, 'contato': pageContato, 'privacidade': pagePrivacidade };
+
+function initHome(){
+  initServicos();
+  iniciarDigitacao();
+}
+
+function renderHomeAndScroll(anchorId){
+  document.getElementById('app').innerHTML = pageHome();
+  initHome();
+  if(anchorId){
+    const el = document.getElementById(anchorId);
+    if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth', block:'start'}), 60);
+  } else {
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
 
 function renderRoute(){
-  const hash = location.hash.replace('#/','') || '';
-  const page = routes[hash] || pageHome;
-  document.getElementById('app').innerHTML = page();
-  window.scrollTo(0,0);
-  if(hash==='' || hash==='servicos') initServicos();
-  if(hash==='' || hash==='kits'){
-    document.querySelectorAll('.kit-card').forEach(card=>card.addEventListener('click',()=>abrirModalKit(card.dataset.id)));
+  const hash = location.hash || '';
+  if(hash.startsWith('#/')){
+    const key = hash.replace('#/','') || '';
+    if(key === '' || !routes[key]){
+      renderHomeAndScroll('');
+    } else {
+      document.getElementById('app').innerHTML = routes[key]();
+      window.scrollTo(0,0);
+      if(key==='servicos') initServicos();
+      if(key==='') iniciarDigitacao();
+    }
+  } else {
+    const id = hash.replace('#','');
+    // Se já estamos na home e o elemento existe, apenas rola
+    if(document.querySelector('.hero-viva') && id && document.getElementById(id)){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      renderHomeAndScroll(id);
+    }
   }
-  if(hash==='') iniciarDigitacao();
 }
 
 function iniciarDigitacao(){
@@ -870,22 +880,6 @@ function abrirModalServico(id){
     ${s.obs ? `<p style="font-size:.82rem"><strong>Observação:</strong> ${s.obs}</p>` : ''}
     <div class="modal-actions">
       <a class="btn btn-primary" target="_blank" href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20${encodeURIComponent(s.titulo)}">Solicitar orçamento</a>
-      <button class="btn btn-outline" onclick="fecharModal()">Fechar</button>
-    </div>
-  `;
-  overlay.classList.add('active');
-}
-
-function abrirModalKit(id){
-  const k = kits.find(x=>x.id===id);
-  if(!k) return;
-  modalContent.innerHTML = `
-    <span class="modal-tag">${k.tag}</span>
-    <h2>${k.titulo}</h2>
-    <p>${k.detalhe}</p>
-    <div class="amostra"><strong>Amostra</strong>${k.amostra}</div>
-    <div class="modal-actions">
-      <a class="btn btn-verde" target="_blank" href="${k.link}">Comprar na Kiwify →</a>
       <button class="btn btn-outline" onclick="fecharModal()">Fechar</button>
     </div>
   `;
