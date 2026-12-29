@@ -86,18 +86,9 @@ img{max-width:100%;display:block}
 .cursor{display:inline-block;width:3px;height:.9em;margin-left:3px;vertical-align:-.08em;background:var(--roxo);animation:pisca .8s steps(1) infinite}
 @keyframes pisca{50%{opacity:0}}
 
-/* BANNER: CAPAS + MOLDURA RETANGULAR + 3 ÍCONES NOS CANTOS */
+/* BANNER: CAPAS + 3 ÍCONES EM TRIÂNGULO */
 .hero-viva-books{min-width:0;width:100%;max-width:540px;justify-self:center}
 .capas-area{position:relative;padding:56px 58px}
-.capas-area::before{
-  content:"";
-  position:absolute;
-  inset:28px 34px;
-  border:1.5px solid rgba(86,5,110,.28);
-  border-radius:16px;
-  pointer-events:none;
-  z-index:1;
-}
 .capas{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:center;padding:24px 0}
 .capa{position:relative;aspect-ratio:13.97 / 21.59;border-radius:8px;overflow:hidden;background:var(--roxo-claro);border:none;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:var(--sombra-forte);transition:transform .3s}
 .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -110,10 +101,13 @@ img{max-width:100%;display:block}
 
 .flutua{position:absolute;z-index:3;width:48px;height:48px;border-radius:50%;background:var(--branco);border:1.5px solid rgba(86,5,110,.35);display:flex;align-items:center;justify-content:center;color:var(--roxo);box-shadow:var(--sombra-forte);animation:flutuar 5s ease-in-out infinite}
 .flutua svg{width:22px;height:22px}
-.f1{top:4px;left:10px;animation-delay:0s}
-.f2{top:4px;right:10px;animation-delay:1.2s}
-.f3{bottom:4px;left:10px;animation-delay:2.4s}
+/* Triângulo: 1 em cima no centro, 2 embaixo nas laterais */
+.f1{top:-6px;left:50%;transform:translateX(-50%);animation-delay:0s}
+.f2{bottom:-6px;left:6px;animation-delay:1.2s}
+.f3{bottom:-6px;right:6px;animation-delay:2.4s}
 @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.f1{animation-name:flutuarCentro}
+@keyframes flutuarCentro{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.flutua{animation:none}}
 
 /* SEÇÕES */
@@ -331,14 +325,13 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .hero-viva-text .btn-primary{order:3}
   .btn{padding:12px 20px;font-size:.85rem}
   .capas-area{padding:20px 10px}
-  .capas-area::before{display:none}
   .capas{padding:10px 0}
   .capa{border-radius:6px}
   .flutua{width:30px;height:30px}
   .flutua svg{width:14px;height:14px}
-  .f1{top:2%;left:0}
-  .f2{top:40%;left:-2%}
-  .f3{bottom:2%;left:2%}
+  .f1{top:-2px;left:50%;transform:translateX(-50%)}
+  .f2{bottom:-2px;left:4px}
+  .f3{bottom:-2px;right:4px}
 
   .section{padding:44px 0}
 
