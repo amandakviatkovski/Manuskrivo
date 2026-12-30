@@ -1,0 +1,23 @@
+backend:
+  name: github
+  repo: amandakviatkovski/Manuskrivo
+  branch: main
+  auth_methods: [token]   # força o login por token, sem OAuth
+
+media_folder: "fotos/blog"
+public_folder: "/fotos/blog"
+
+collections:
+  - name: "posts"
+    label: "Posts do Blog"
+    label_singular: "Post"
+    folder: "content/posts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Data", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Tag", name: "tag", widget: "string", required: false }
+      - { label: "Resumo", name: "excerpt", widget: "text", required: false }
+      - { label: "Imagem de Capa", name: "cover", widget: "image", required: false }
+      - { label: "Conteúdo", name: "body", widget: "markdown" }
