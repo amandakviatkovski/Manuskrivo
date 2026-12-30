@@ -3,7 +3,7 @@ title: Você terminou de escrever seu livro. E agora?
 date: 2026-12-30
 tag: publicação
 excerpt: Terminar o manuscrito é só o começo. Veja o que fazer nas próximas semanas para que o seu livro chegue ao leitor com qualidade de verdade.
-cover: ''
+cover: /fotos/blog/64a483845a1aeeb07730f3a2e5676265.jpg
 ---
 
 ## A sensação de ponto final
@@ -38,14 +38,13 @@ O relatório aponta coisas como:
 
 Para a maioria dos autores, essa leitura é o primeiro momento em que o livro deixa de ser projeto e começa a virar livro.
 
-## 3. Edição não é revisão — e essa diferença importa
+## 3. Edição não é revisão 
 
 Muita gente confunde, e é normal. Mas as duas etapas têm funções diferentes, e fazer na ordem errada custa dinheiro e tempo.
 
-| Etapa | O que faz | O que **não** faz |
-| --- | --- | --- |
-| **Edição de texto** | Sugere cortes, reorganizações, reescritas. Mexe no texto. | Não corrige gramática fina; não revisa. |
-| **Revisão gramatical** | Corrige ortografia, pontuação, concordância, regência. | Não altera estilo, estrutura, nem ritmo. |
+**Edição de texto:** Sugere cortes, reorganizações, reescritas. Mexe no texto. Mas não corrige gramática fina; não revisa.
+
+**Revisão gramatical:** Corrige ortografia, pontuação, concordância, regência. Não altera estilo, estrutura, nem ritmo.
 
 O caminho certo é **editar primeiro, revisar depois**. Se você revisar antes de editar, vai revisar duas vezes — porque o texto ainda vai mudar.
 
@@ -72,7 +71,7 @@ A boa notícia é que divulgar bem é mais barato e mais acessível do que parec
 
 Publicar um livro é um processo **artesanal**. Cada livro é único, cada autor é único, e cada projeto pede um caminho diferente. Isso significa que não existe fórmula mágica — existe **análise individual**, existe conversa, existe contrato claro e existe trabalho bem feito.
 
-Na Manuskrivo, é assim que a gente trabalha: cada projeto é analisado antes de qualquer proposta. Contrato que protege o manuscrito do início ao fim. Sem royalties. Os direitos autorais continuam seus — sempre.
+Na Manuskrivo, é assim que a gente trabalha: cada projeto é analisado antes de qualquer proposta. Os direitos autorais continuam seus — sempre.
 
 E se você acabou de terminar o seu livro, agora é um ótimo momento para conversar com a gente. Podemos ler o seu manuscrito, entender o momento em que você está e te ajudar a decidir o próximo passo — sem compromisso.
 
