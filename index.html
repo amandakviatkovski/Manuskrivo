@@ -83,7 +83,7 @@ img{max-width:100%;display:block}
 .cursor{display:inline-block;width:3px;height:.9em;margin-left:3px;vertical-align:-.08em;background:var(--roxo);animation:pisca .8s steps(1) infinite}
 @keyframes pisca{50%{opacity:0}}
 
-/* BANNER: CAPAS + 3 ÍCONES EM TRIÂNGULO */
+/* BANNER */
 .hero-viva-books{min-width:0;width:100%;max-width:540px;justify-self:center}
 .capas-area{position:relative;padding:56px 58px}
 .capas{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:center;padding:24px 0}
@@ -272,7 +272,6 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
 .legal ul{padding-left:22px;margin-bottom:16px}
 .legal strong{color:var(--preto)}
 
-/* RESPONSIVO */
 @media(max-width:1100px){.services-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1024px){
   :root{--margem:14px}
@@ -601,7 +600,7 @@ async function renderPostPage(slug){
   document.getElementById('app').innerHTML = `
     <div class="page-header">
       <div class="container">
-        <div class="eyebrow">Post</div>
+        <div class="eyebrow">Blog</div>
         <h1 id="postTitle">Carregando...</h1>
       </div>
     </div>
@@ -621,13 +620,13 @@ async function renderPostPage(slug){
         <p class="post-meta">${formattedDate}${post.tag ? ' · ' + post.tag : ''}</p>
         ${post.cover ? `<img class="post-cover" src="${post.cover}" alt="${post.title}" onerror="this.style.display='none'">` : ''}
         <div class="post-body">${marked.parse(post.body)}</div>
-        <a href="#/noticias" class="btn btn-outline" style="margin-top:32px">← Voltar para notícias</a>
+        <a href="#/blog" class="btn btn-outline" style="margin-top:32px">← Voltar para o blog</a>
       </article>
     `;
   }catch(err){
     document.getElementById('postContent').innerHTML = `
       <div class="blog-empty">
-        Post não encontrado. <a href="#/noticias">Ver todas as notícias</a>
+        Post não encontrado. <a href="#/blog">Ver todos os posts</a>
       </div>
     `;
   }
@@ -647,7 +646,7 @@ function renderNavbar(){
         <li><a href="#livros">Livros</a></li>
         <li><a href="#autores">Autores</a></li>
         <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#blog">Notícias</a></li>
+        <li><a href="#/blog">Blog</a></li>
         <li><a href="#contato">Contato</a></li>
         <li class="mobile-only"><a href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento." target="_blank">Orçamento →</a></li>
       </ul>
@@ -678,7 +677,7 @@ function renderFooter(){
           <li><a href="#livros">Livros</a></li>
           <li><a href="#autores">Autores</a></li>
           <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#blog">Notícias</a></li>
+          <li><a href="#/blog">Blog</a></li>
         </ul></div>
         <div class="footer-col"><h4>Serviços</h4><ul>
           <li><a href="#servicos">Avaliação de Enredo</a></li>
@@ -839,12 +838,12 @@ function pageHome(){
   <section class="section" id="blog">
     <div class="container">
       <div class="section-head">
-        <div><div class="eyebrow">Notícias & Blog</div><h2>Do mundo dos livros</h2></div>
-        <a href="#/noticias" class="btn btn-outline">Ver todas as notícias →</a>
+        <div><div class="eyebrow">Blog</div><h2>Do mundo dos livros</h2></div>
+        <a href="#/blog" class="btn btn-outline">Ver todos os posts →</a>
       </div>
       <div class="bento" id="blogBento"></div>
       <div class="center-cta-mobile">
-        <a href="#/noticias" class="btn btn-outline">Ver todas as notícias →</a>
+        <a href="#/blog" class="btn btn-outline">Ver todos os posts →</a>
       </div>
     </div>
   </section>
@@ -877,9 +876,9 @@ function pageAutores(){
   `;
 }
 
-function pageNoticias(){
+function pageBlog(){
   return `
-  <div class="page-header"><div class="container"><div class="eyebrow">Notícias & Blog</div><h1>Do mundo dos livros</h1><p>Artigos, dicas e novidades para autores independentes.</p></div></div>
+  <div class="page-header"><div class="container"><div class="eyebrow">Blog</div><h1>Do mundo dos livros</h1><p>Artigos, dicas e novidades para autores independentes.</p></div></div>
   <section class="section"><div class="container"><div class="bento" id="blogBento"></div></div></section>
   `;
 }
@@ -961,7 +960,7 @@ function pagePrivacidade(){
   `;
 }
 
-const routes = { '': pageHome, 'servicos': pageServicos, 'livros': pageLivros, 'autores': pageAutores, 'noticias': pageNoticias, 'contato': pageContato, 'privacidade': pagePrivacidade };
+const routes = { '': pageHome, 'servicos': pageServicos, 'livros': pageLivros, 'autores': pageAutores, 'blog': pageBlog, 'contato': pageContato, 'privacidade': pagePrivacidade };
 
 /* ============ INICIALIZAÇÃO E ROTAS ============ */
 function initHome(){
@@ -994,7 +993,7 @@ function renderRoute(){
       document.getElementById('app').innerHTML = routes[key]();
       window.scrollTo(0,0);
       if(key==='servicos') initServicos();
-      if(key==='noticias') loadBlogBento('blogBento');
+      if(key==='blog') loadBlogBento('blogBento');
     }
   } else {
     const id = hash.replace('#','');
