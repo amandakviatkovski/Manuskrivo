@@ -164,6 +164,9 @@ img{max-width:100%;display:block}
 
 /* LIVROS */
 .books-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.books-grid--home{max-width:980px;margin:0 auto;gap:20px}
+.books-grid--home .book-meta h3{font-size:.86rem}
+.books-grid--home .book-meta span{font-size:.68rem}
 .book-frame{background:transparent;border:none;border-radius:0;overflow:visible;transition:transform .35s ease;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;text-decoration:none;color:inherit}
 .book-frame:hover{transform:translateY(-8px)}
 .book-cover{position:relative;width:100%;aspect-ratio:13.97 / 21.59;border-radius:4px;overflow:hidden;background:transparent;border:none;display:block;box-shadow:0 16px 28px rgba(9,3,14,.22),0 8px 14px rgba(9,3,14,.14),0 2px 4px rgba(9,3,14,.1);transition:box-shadow .35s ease}
@@ -182,6 +185,16 @@ img{max-width:100%;display:block}
 .autor-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .autor-frame h3{font-size:1rem;margin-bottom:2px;padding:0 12px;font-family:var(--font-titulo);font-weight:600}
 .autor-frame p{font-size:.74rem;color:var(--cinza-texto);padding:0 12px}
+
+/* Card "O próximo aqui pode ser você" */
+.autor-frame--voce{border:1.5px dashed var(--roxo);background:var(--roxo-claro);display:flex;flex-direction:column;text-decoration:none;color:inherit;cursor:pointer}
+.autor-frame--voce:hover{background:#e9d5f2;box-shadow:var(--sombra-forte)}
+.autor-frame--voce .autor-photo{background:linear-gradient(135deg,var(--roxo),var(--roxo-neon));font-size:1.8rem}
+.autor-frame--voce h3{color:var(--roxo)}
+.autor-frame--voce p{color:var(--roxo-escuro)}
+.autor-frame--voce .voce-cta{margin-top:10px;font-size:.74rem;font-weight:700;color:var(--roxo);display:inline-flex;align-items:center;gap:6px;justify-content:center;padding:0 12px}
+.autor-frame--voce .voce-cta svg{width:14px;height:14px;transition:transform .25s}
+.autor-frame--voce:hover .voce-cta svg{transform:translateX(4px)}
 #kits{display:none}
 
 /* PILARES */
@@ -283,6 +296,7 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .hero-viva-books{margin-top:12px}
   .about-grid{grid-template-columns:1fr}
   .books-grid,.autores-grid{grid-template-columns:repeat(3,1fr)}
+  .books-grid--home{max-width:760px}
   .pilares-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
   .bento{grid-template-columns:repeat(2,1fr)}
@@ -350,6 +364,7 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .pilar h4{font-size:.86rem}
   .pilar p{font-size:.78rem}
   .books-grid{grid-template-columns:repeat(2,1fr);gap:16px;max-width:300px;margin:0 auto}
+  .books-grid--home{grid-template-columns:repeat(2,1fr);gap:16px;max-width:300px;margin:0 auto}
   .book-meta h3{font-size:.82rem}
   .book-meta span{font-size:.66rem}
   .autores-grid{grid-template-columns:repeat(2,1fr);gap:16px}
@@ -388,6 +403,7 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .hero-viva-text h1{font-size:1.8rem}
   .hero-viva-books{max-width:280px}
   .books-grid{max-width:280px;gap:12px}
+  .books-grid--home{max-width:280px;gap:12px}
   .autores-grid{gap:12px}
   .service-card h3{font-size:.8rem}
   .flutua{display:none}
@@ -756,8 +772,22 @@ function renderAutorCard(a){
   `;
 }
 
+function renderAutorVoceCard(){
+  return `
+    <a class="autor-frame autor-frame--voce" href="https://wa.me/${WPP}?text=Ol%C3%A1!%20Quero%20publicar%20meu%20livro%20com%20a%20Manuskrivo." target="_blank" rel="noopener" aria-label="O próximo aqui pode ser você — fale com a Manuskrivo">
+      <div class="autor-photo">
+        <span>+</span>
+      </div>
+      <h3>O próximo aqui pode ser você</h3>
+      <p>Publique seu livro com a Manuskrivo e apareça aqui também.</p>
+      <span class="voce-cta">Quero publicar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  `;
+}
+
 /* ============ HOME ============ */
 function pageHome(){
+  const livrosHome = livros.slice(0, 5);
   return `
   <section class="hero-viva">
     <div class="container hero-viva-grid">
@@ -814,11 +844,14 @@ function pageHome(){
   <section class="section soft" id="livros">
     <div class="container">
       <div class="section-head">
-        <div><div class="eyebrow">Biblioteca</div><h2>Livros que ajudamos a publicar</h2></div>
+        <div>
+          <div class="eyebrow">Biblioteca · ${livros.length} livros publicados</div>
+          <h2>Livros que ajudamos a publicar</h2>
+        </div>
         <a href="#/livros" class="btn btn-outline">Ver todos os livros →</a>
       </div>
-      <div class="books-grid">
-        ${livros.map(renderBookCard).join('')}
+      <div class="books-grid books-grid--home">
+        ${livrosHome.map(renderBookCard).join('')}
       </div>
       <div class="center-cta-mobile">
         <a href="#/livros" class="btn btn-outline">Ver todos os livros →</a>
@@ -834,6 +867,7 @@ function pageHome(){
       </div>
       <div class="autores-grid">
         ${autores.map(renderAutorCard).join('')}
+        ${renderAutorVoceCard()}
       </div>
       <div class="center-cta-mobile">
         <a href="#/autores" class="btn btn-outline">Ver todos →</a>
@@ -891,7 +925,7 @@ function pageServicos(){
 
 function pageLivros(){
   return `
-  <div class="page-header"><div class="container"><div class="eyebrow">Biblioteca</div><h1>Todos os livros</h1><p>Conheça as obras que ajudamos a publicar.</p></div></div>
+  <div class="page-header"><div class="container"><div class="eyebrow">Biblioteca · ${livros.length} livros publicados</div><h1>Todos os livros</h1><p>Conheça as obras que ajudamos a publicar.</p></div></div>
   <section class="section"><div class="container"><div class="books-grid">
     ${livros.map(renderBookCard).join('')}
   </div></div></section>
@@ -903,6 +937,7 @@ function pageAutores(){
   <div class="page-header"><div class="container"><div class="eyebrow">Hall da fama</div><h1>Todos os autores</h1><p>Conheça quem confiou na Manuskrivo para publicar.</p></div></div>
   <section class="section"><div class="container"><div class="autores-grid">
     ${autores.map(renderAutorCard).join('')}
+    ${renderAutorVoceCard()}
   </div></div></section>
   `;
 }
