@@ -166,9 +166,9 @@ img{max-width:100%;display:block}
 
 /* LIVROS */
 .books-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
-.books-grid--home{grid-template-columns:repeat(4,1fr);max-width:820px;margin:0 auto;gap:22px}
-.books-grid--home .book-meta h3{font-size:.88rem}
-.books-grid--home .book-meta span{font-size:.68rem}
+.books-grid--home{grid-template-columns:repeat(6,1fr);max-width:1120px;margin:0 auto;gap:18px}
+.books-grid--home .book-meta h3{font-size:.82rem}
+.books-grid--home .book-meta span{font-size:.66rem}
 .book-frame{background:transparent;border:none;border-radius:0;overflow:visible;transition:transform .35s ease;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;text-decoration:none;color:inherit}
 .book-frame:hover{transform:translateY(-8px)}
 .book-cover{position:relative;width:100%;aspect-ratio:13.97 / 21.59;border-radius:4px;overflow:hidden;background:transparent;border:none;display:block;box-shadow:0 16px 28px rgba(9,3,14,.22),0 8px 14px rgba(9,3,14,.14),0 2px 4px rgba(9,3,14,.1);transition:box-shadow .35s ease}
@@ -298,7 +298,7 @@ footer{background:var(--preto);color:#fff;padding:70px 0 28px;border-top:4px sol
   .hero-viva-books{margin-top:12px}
   .about-grid{grid-template-columns:1fr}
   .books-grid,.autores-grid{grid-template-columns:repeat(3,1fr)}
-  .books-grid--home{grid-template-columns:repeat(4,1fr);max-width:760px}
+  .books-grid--home{grid-template-columns:repeat(4,1fr);max-width:820px}
   .pilares-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
   .bento{grid-template-columns:repeat(2,1fr)}
@@ -514,58 +514,64 @@ const areas = [
   { id:'marketing', label:'Marketing' }
 ];
 
+const idiomas = [
+  { id:'todos', label:'Todos' },
+  { id:'pt', label:'Português' },
+  { id:'en', label:'Inglês' }
+];
+
 const livros = [
-  { id:1, titulo:'Garoto em fúria', autor:'Murilo Bellim', genero:'Romance',
+  { id:1, titulo:'Garoto em fúria', autor:'Murilo Bellim', genero:'Romance', idioma:'pt',
     capa:'fotos/livros/Garoto em fúria - murilo bellim.png',
     link:'https://link.amazon/B07U8cKlS' },
-  { id:2, titulo:'A primavera é escura sem as suas cores', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:2, titulo:'A primavera é escura sem as suas cores', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'pt',
     capa:'fotos/livros/a primavera é escura sem as suas cores - amanda Kviatkovski.jpg',
     link:'https://link.amazon/B0ioAwtvf' },
-  { id:3, titulo:'Celeiro entre mundos', autor:'Amanda Kviatkovski', genero:'Crônicas',
+  { id:3, titulo:'Celeiro entre mundos', autor:'Amanda Kviatkovski', genero:'Crônicas', idioma:'pt',
     capa:'fotos/livros/celeiro entre mundo - amanda Kviatkovski.jpg',
     capaFallback:'fotos/livros/celeiro entre mundos - amanda Kviatkovski.jpg',
     link:'https://link.amazon/B0csfDKWB' },
-  { id:4, titulo:'Forte como uma árvore, frágil como um galho seco', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:4, titulo:'Forte como uma árvore, frágil como um galho seco', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'pt',
     capa:'fotos/livros/forte como uma arvore - amanda Kviatkovski.jpg',
     link:'https://link.amazon/B038sX9km' },
-  { id:5, titulo:'Poesias e xícaras de café (às vezes chá)', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:5, titulo:'Poesias e xícaras de café (às vezes chá)', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'pt',
     capa:'fotos/livros/poesias e xícaras de café às vezes chá - amanda Kviatkovski.jpg',
     capaFallback:'fotos/livros/poesias e xícaras de café às vezes  chá - amanda Kviatkovski.jpg',
     link:'https://link.amazon/B00utetAj' },
-  { id:6, titulo:'Não corte as minhas asas', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:6, titulo:'Não corte as minhas asas', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'pt',
     capa:'fotos/livros/Capa não corte as minhas asas.jpg',
     link:'https://link.amazon/B0cUntZCg' },
-  { id:7, titulo:'O fruto nunca cai longe do pé', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:7, titulo:'O fruto nunca cai longe do pé', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'pt',
     capa:'fotos/livros/Capa o fruto nunca cai longe do pé.jpg',
     link:'https://link.amazon/B0hijnd9D' },
-  { id:8, titulo:'O lago em que os poetas morrem', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:8, titulo:'O lago em que os poetas morrem', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'pt',
     capa:'fotos/livros/Capa o lago em que os poetas morrem.png',
     link:'https://link.amazon/B0bzaxQnE' },
-  { id:9, titulo:'Raio de sol digno de ser amado', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:9, titulo:'Raio de sol digno de ser amado', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'pt',
     capa:'fotos/livros/Capa raio de sol digno de ser amado.jpg',
     link:'https://link.amazon/B06lJgXws' },
-  { id:10, titulo:'A sereia que cantou para si mesma', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:10, titulo:'A sereia que cantou para si mesma', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'pt',
     capa:'fotos/livros/A sereia que cantou para si mesma.png',
     link:'https://link.amazon/B08Z1NvBv' },
-  { id:11, titulo:'Abissal', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:11, titulo:'Abissal', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'pt',
     capa:'fotos/livros/abissal.png',
     link:'https://link.amazon/B0fE0091W' },
-  { id:12, titulo:'Cartas anônimas', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:12, titulo:'Cartas anônimas', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'pt',
     capa:'fotos/livros/cartas anônimas.png',
     link:'https://link.amazon/B00bgGoYR' },
-  { id:13, titulo:'Memórias de um felino solitário', autor:'Amanda Kviatkovski', genero:'Crônicas',
+  { id:13, titulo:'Memórias de um felino solitário', autor:'Amanda Kviatkovski', genero:'Crônicas', idioma:'pt',
     capa:'fotos/livros/memórias de um felino solitário.png',
     link:'https://link.amazon/B08teoFLn' },
-  { id:14, titulo:'Poetry and cups of coffee', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:14, titulo:'Poetry and cups of coffee', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'en',
     capa:'fotos/livros/poetry and cups of coffee.png',
     link:'https://link.amazon/B02MXRZiY' },
-  { id:15, titulo:'Strong as a tree fragile as a dead branch', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:15, titulo:'Strong as a tree fragile as a dead branch', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'en',
     capa:'fotos/livros/strong as a tree fragíle as a dead branch.png',
     link:'https://link.amazon/B0hZsrJX7' },
-  { id:16, titulo:'The spring is dark without your colors', autor:'Amanda Kviatkovski', genero:'Poesia',
+  { id:16, titulo:'The spring is dark without your colors', autor:'Amanda Kviatkovski', genero:'Poesia', idioma:'en',
     capa:'fotos/livros/the spring is dark without your colors.png',
     link:'https://link.amazon/B04j8r0X3' },
-  { id:17, titulo:'The Barn Between Worlds', autor:'Amanda Kviatkovski', genero:'Crônicas',
+  { id:17, titulo:'The Barn Between Worlds', autor:'Amanda Kviatkovski', genero:'Crônicas', idioma:'en',
     capa:'fotos/livros/the barn between worlds.png',
     link:'https://link.amazon/B07QPMPyo' }
 ];
@@ -930,10 +936,46 @@ function pageServicos(){
 function pageLivros(){
   return `
   <div class="page-header"><div class="container"><div class="eyebrow">Biblioteca</div><h1>Todos os livros</h1><p><strong>${livros.length} livros publicados</strong> — conheça as obras que ajudamos a publicar.</p></div></div>
-  <section class="section"><div class="container"><div class="books-grid">
-    ${livros.map(renderBookCard).join('')}
-  </div></div></section>
+  <section class="section"><div class="container">
+    <div class="filtros" id="filtrosLivros"></div>
+    <div class="books-grid" id="gridLivros"></div>
+  </div></section>
   `;
+}
+
+function initFiltroLivros(){
+  const filtros = document.getElementById('filtrosLivros');
+  const grid = document.getElementById('gridLivros');
+  if(!filtros || !grid) return;
+  filtros.innerHTML = `
+    <div class="filtros-desktop">
+      ${idiomas.map((a,i)=>`<button class="filtro-btn ${i===0?'active':''}" data-idioma="${a.id}">${a.label}</button>`).join('')}
+    </div>
+    <label class="filtro-mobile-wrap">
+      <span class="filtro-label">Idioma</span>
+      <select id="filtroIdiomaSelect" class="filtro-select" aria-label="Filtrar por idioma">
+        ${idiomas.map(a=>`<option value="${a.id}">${a.label}</option>`).join('')}
+      </select>
+    </label>
+  `;
+  function render(idioma='todos'){
+    const lista = idioma==='todos' ? livros : livros.filter(l=>l.idioma===idioma);
+    if(!lista.length){
+      grid.innerHTML = '<div class="blog-empty" style="grid-column:1/-1">Nenhum livro encontrado neste idioma.</div>';
+      return;
+    }
+    grid.innerHTML = lista.map(renderBookCard).join('');
+  }
+  filtros.querySelectorAll('.filtro-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      filtros.querySelectorAll('.filtro-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.idioma);
+    });
+  });
+  const select = document.getElementById('filtroIdiomaSelect');
+  if(select) select.addEventListener('change', e=>render(e.target.value));
+  render('todos');
 }
 
 function pageAutores(){
@@ -1063,6 +1105,7 @@ function renderRoute(){
       document.getElementById('app').innerHTML = routes[key]();
       window.scrollTo(0,0);
       if(key==='servicos') initServicos();
+      if(key==='livros') initFiltroLivros();
       if(key==='blog') loadBlogBento('blogBento');
     }
   } else {
